@@ -1,0 +1,19 @@
+TIÊU ĐỀ
+Lời khuyên trên livestream của Trường Con #shorts
+
+MÔ TẢ
+Ông từng dặn người trẻ trên mạng hãy tránh xa ma túy. Đây là câu chuyện của Trịnh Xuân Trường (Trường Con, Nam Định), kể theo những gì báo chí đã đưa tin, từ lúc ông được biết đến qua livestream tới phiên xử sơ thẩm năm 2020.
+
+⚠️ Phim hoạt hình minh họa. Mọi nhân vật đều hư cấu, kể cả những người xem livestream. Phim không dùng hình ảnh, giọng nói hay lời nói của người thật. Phòng xử, phố trọ, xe cộ và đồ vật đều là hình vẽ minh họa.
+Mức án 20 năm tù là án sơ thẩm của TAND tỉnh Nghệ An ngày 24/08/2020, theo các nguồn dưới đây.
+
+Nguồn báo chí:
+• Báo Nghệ An, 24/08/2020: "Tòa Nghệ An tuyên xử giang hồ sống ảo Trường 'con' cùng người tình"
+  https://amp.baonghean.vn/toa-nghe-an-tuyen-xu-giang-ho-song-ao-truong-con-cung-nguoi-tinh-273168.html
+• Cổng TTĐT Công an tỉnh Nghệ An, 30/08/2020: "Cầm cố xe ôtô để lấy tiền buôn ma túy, cặp đôi lĩnh án"
+  https://congan.nghean.gov.vn/an-ninh-trat-tu/202008/cam-co-xe-oto-de-lay-tien-buon-ma-tuy-cap-doi-linh-an-907802/
+• Báo Nghệ An, 09/12/2024: "Vạch trần cuộc sống xa hoa của giang hồ 'mạng'"
+  https://baonghean.vn/vach-tran-cuoc-song-xa-hoa-cua-giang-ho-mang-10286617.html
+
+Giọng đọc: giọng tổng hợp Piper TTS "vi_VN-vais1000-medium" (rhasspy/piper-voices). Dữ liệu huấn luyện: VAIS-1000 Vietnamese Speech Synthesis Corpus, giấy phép CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Nhạc và hiệu ứng âm thanh: tự tổng hợp cho phim này.

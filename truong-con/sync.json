@@ -1,0 +1,146 @@
+[
+ {
+  "i": 0,
+  "start": 0.16,
+  "end": 2.877,
+  "slot_end": 2.92,
+  "length_scale": 0.794,
+  "text": "Có một lời khuyên mà chính người nói ra lại không làm theo."
+ },
+ {
+  "i": 1,
+  "start": 2.92,
+  "end": 5.741,
+  "slot_end": 5.97,
+  "length_scale": 1.0,
+  "text": "Trên mạng, ông từng dặn người trẻ hãy tránh xa ma túy."
+ },
+ {
+  "i": 2,
+  "start": 5.97,
+  "end": 10.103,
+  "slot_end": 10.7,
+  "length_scale": 1.0,
+  "text": "Người ấy là Trịnh Xuân Trường, sinh năm 1972, quê ở Nam Định."
+ },
+ {
+  "i": 3,
+  "start": 10.7,
+  "end": 12.825,
+  "slot_end": 13.24,
+  "length_scale": 1.0,
+  "text": "Còn trên mạng, người ta gọi ông là Trường Con."
+ },
+ {
+  "i": 4,
+  "start": 13.24,
+  "end": 15.98,
+  "slot_end": 16.42,
+  "length_scale": 1.0,
+  "text": "Ban đầu, ông xuất hiện trong những buổi phát trực tiếp của người khác."
+ },
+ {
+  "i": 5,
+  "start": 16.42,
+  "end": 18.827,
+  "slot_end": 19.47,
+  "length_scale": 1.136,
+  "text": "Rồi chính ông cũng lên sóng, kể chuyện đời mình."
+ },
+ {
+  "i": 6,
+  "start": 19.47,
+  "end": 21.931,
+  "slot_end": 22.42,
+  "length_scale": 1.0,
+  "text": "Có lần, ông nói về ước mơ có một mái ấm."
+ },
+ {
+  "i": 7,
+  "start": 22.42,
+  "end": 24.823,
+  "slot_end": 25.07,
+  "length_scale": 1.0,
+  "text": "Ông gọi nó là “mâm cơm nhỏ, hạnh phúc to”."
+ },
+ {
+  "i": 8,
+  "start": 25.07,
+  "end": 28.425,
+  "slot_end": 29.04,
+  "length_scale": 1.0,
+  "text": "Sau đó, Trường vào thành phố Vinh, sống cùng bạn gái trong một phòng trọ."
+ },
+ {
+  "i": 9,
+  "start": 29.04,
+  "end": 33.254,
+  "slot_end": 33.84,
+  "length_scale": 1.0,
+  "text": "Chiều ngày 2 tháng 1 năm 2020, bạn gái ông nhận được một cuộc điện thoại."
+ },
+ {
+  "i": 10,
+  "start": 33.84,
+  "end": 37.149,
+  "slot_end": 37.45,
+  "length_scale": 1.0,
+  "text": "Theo cáo trạng, cả hai đi cầm ô tô, rồi thuê một chiếc khác."
+ },
+ {
+  "i": 11,
+  "start": 37.45,
+  "end": 40.318,
+  "slot_end": 40.57,
+  "length_scale": 1.0,
+  "text": "Họ nhờ người lái xe đưa lên huyện Tương Dương, tỉnh Nghệ An."
+ },
+ {
+  "i": 12,
+  "start": 40.57,
+  "end": 44.187,
+  "slot_end": 44.72,
+  "length_scale": 1.0,
+  "text": "Rạng sáng hôm sau, trên đường về Vinh, công an ra hiệu dừng xe."
+ },
+ {
+  "i": 13,
+  "start": 44.72,
+  "end": 45.254,
+  "slot_end": 46.1,
+  "length_scale": 1.15,
+  "text": "Trường bị bắt."
+ },
+ {
+  "i": 14,
+  "start": 46.1,
+  "end": 48.085,
+  "slot_end": 48.26,
+  "length_scale": 0.924,
+  "text": "Công an thu giữ gần một ki-lô-gam ma túy."
+ },
+ {
+  "i": 15,
+  "start": 48.26,
+  "end": 52.579,
+  "slot_end": 53.13,
+  "length_scale": 1.0,
+  "text": "Ngày 24 tháng 8 năm ấy, Tòa án nhân dân tỉnh Nghệ An xét xử sơ thẩm."
+ },
+ {
+  "i": 16,
+  "start": 53.13,
+  "end": 56.868,
+  "slot_end": 57.25,
+  "length_scale": 1.0,
+  "text": "Trường bị tuyên phạt 20 năm tù về tội mua bán trái phép chất ma túy."
+ },
+ {
+  "i": 17,
+  "start": 57.25,
+  "end": 60.06,
+  "slot_end": 60.46,
+  "length_scale": 1.0,
+  "text": "Cũng chính là thứ mà ông từng dặn người khác tránh xa."
+ }
+]

@@ -1,0 +1,132 @@
+{
+ "_note": "text = phụ đề hiển thị; say = chữ đưa vào máy đọc (số viết thành chữ để đọc đúng). start/end = khung thời gian kịch bản (giây), không đọc thành tiếng. cap = cách chia cụm phụ đề ('|' tách cụm, *...* tô vàng).",
+ "lines": [
+  {
+   "start": 0.16,
+   "end": 2.92,
+   "text": "Có một lời khuyên mà chính người nói ra lại không làm theo.",
+   "say": "Có một lời khuyên, mà chính người nói ra, lại không làm theo.",
+   "cap": "Có một lời khuyên | mà chính người nói ra | lại không làm theo."
+  },
+  {
+   "start": 2.92,
+   "end": 5.97,
+   "text": "Trên mạng, ông từng dặn người trẻ hãy tránh xa ma túy.",
+   "say": "Trên mạng, ông từng dặn người trẻ, hãy tránh xa ma túy.",
+   "cap": "Trên mạng, | ông từng dặn | người trẻ | hãy *tránh xa ma túy.*"
+  },
+  {
+   "start": 5.97,
+   "end": 10.7,
+   "text": "Người ấy là Trịnh Xuân Trường, sinh năm 1972, quê ở Nam Định.",
+   "say": "Người ấy là Trịnh Xuân Trường, sinh năm một nghìn chín trăm bảy mươi hai, quê ở Nam Định.",
+   "cap": "Người ấy là | Trịnh Xuân Trường, | sinh năm 1972, | quê ở Nam Định."
+  },
+  {
+   "start": 10.7,
+   "end": 13.24,
+   "text": "Còn trên mạng, người ta gọi ông là Trường Con.",
+   "say": "Còn trên mạng, người ta gọi ông là Trường Con.",
+   "cap": "Còn trên mạng, | người ta gọi ông là | *Trường Con.*"
+  },
+  {
+   "start": 13.24,
+   "end": 16.42,
+   "text": "Ban đầu, ông xuất hiện trong những buổi phát trực tiếp của người khác.",
+   "say": "Ban đầu, ông xuất hiện trong những buổi phát trực tiếp của người khác.",
+   "cap": "Ban đầu, | ông xuất hiện | trong những buổi | phát trực tiếp | của người khác."
+  },
+  {
+   "start": 16.42,
+   "end": 19.47,
+   "text": "Rồi chính ông cũng lên sóng, kể chuyện đời mình.",
+   "say": "Rồi chính ông cũng lên sóng, kể chuyện đời mình.",
+   "cap": "Rồi chính ông | cũng lên sóng, | kể chuyện đời mình."
+  },
+  {
+   "start": 19.47,
+   "end": 22.42,
+   "text": "Có lần, ông nói về ước mơ có một mái ấm.",
+   "say": "Có lần, ông nói về ước mơ có một mái ấm.",
+   "cap": "Có lần, | ông nói về | ước mơ | có một mái ấm."
+  },
+  {
+   "start": 22.42,
+   "end": 25.07,
+   "text": "Ông gọi nó là “mâm cơm nhỏ, hạnh phúc to”.",
+   "say": "Ông gọi nó là, mâm cơm nhỏ, hạnh phúc to.",
+   "cap": "Ông gọi nó là | “mâm cơm nhỏ, | *hạnh phúc to”.*"
+  },
+  {
+   "start": 25.07,
+   "end": 29.04,
+   "text": "Sau đó, Trường vào thành phố Vinh, sống cùng bạn gái trong một phòng trọ.",
+   "say": "Sau đó, Trường vào thành phố Vinh, sống cùng bạn gái trong một phòng trọ.",
+   "cap": "Sau đó, | Trường vào | thành phố Vinh, | sống cùng bạn gái | trong một phòng trọ."
+  },
+  {
+   "start": 29.04,
+   "end": 33.84,
+   "text": "Chiều ngày 2 tháng 1 năm 2020, bạn gái ông nhận được một cuộc điện thoại.",
+   "say": "Chiều ngày hai tháng một năm hai nghìn không trăm hai mươi, bạn gái ông nhận được một cuộc điện thoại.",
+   "cap": "Chiều ngày 2 | tháng 1 | năm 2020, | bạn gái ông | nhận được | một cuộc điện thoại."
+  },
+  {
+   "start": 33.84,
+   "end": 37.45,
+   "text": "Theo cáo trạng, cả hai đi cầm ô tô, rồi thuê một chiếc khác.",
+   "say": "Theo cáo trạng, cả hai đi cầm ô tô, rồi thuê một chiếc khác.",
+   "cap": "Theo cáo trạng, | cả hai | đi cầm ô tô, | rồi thuê | một chiếc khác."
+  },
+  {
+   "start": 37.45,
+   "end": 40.57,
+   "text": "Họ nhờ người lái xe đưa lên huyện Tương Dương, tỉnh Nghệ An.",
+   "say": "Họ nhờ người lái xe đưa lên huyện Tương Dương, tỉnh Nghệ An.",
+   "cap": "Họ nhờ người lái xe | đưa lên | huyện Tương Dương, | tỉnh Nghệ An."
+  },
+  {
+   "start": 40.57,
+   "end": 44.72,
+   "text": "Rạng sáng hôm sau, trên đường về Vinh, công an ra hiệu dừng xe.",
+   "say": "Rạng sáng hôm sau, trên đường về Vinh, công an ra hiệu dừng xe.",
+   "cap": "Rạng sáng hôm sau, | trên đường về Vinh, | công an | ra hiệu dừng xe."
+  },
+  {
+   "start": 44.72,
+   "end": 46.1,
+   "text": "Trường bị bắt.",
+   "say": "Trường bị bắt.",
+   "pause_after": true,
+   "cap": "Trường bị bắt."
+  },
+  {
+   "start": 46.1,
+   "end": 48.26,
+   "text": "Công an thu giữ gần một ki-lô-gam ma túy.",
+   "say": "Công an thu giữ gần một ki lô gam ma túy.",
+   "cap": "Công an thu giữ | gần một | ki-lô-gam ma túy."
+  },
+  {
+   "start": 48.26,
+   "end": 53.13,
+   "text": "Ngày 24 tháng 8 năm ấy, Tòa án nhân dân tỉnh Nghệ An xét xử sơ thẩm.",
+   "say": "Ngày hai mươi tư tháng tám năm ấy, Tòa án nhân dân tỉnh Nghệ An, xét xử sơ thẩm.",
+   "cap": "Ngày 24 tháng 8 | năm ấy, | Tòa án nhân dân | tỉnh Nghệ An | xét xử sơ thẩm."
+  },
+  {
+   "start": 53.13,
+   "end": 57.25,
+   "text": "Trường bị tuyên phạt 20 năm tù về tội mua bán trái phép chất ma túy.",
+   "say": "Trường bị tuyên phạt hai mươi năm tù, về tội mua bán trái phép chất ma túy.",
+   "cap": "Trường bị tuyên phạt | *20 năm tù* | về tội mua bán | trái phép | chất ma túy."
+  },
+  {
+   "start": 57.25,
+   "end": 60.46,
+   "text": "Cũng chính là thứ mà ông từng dặn người khác tránh xa.",
+   "say": "Cũng chính là thứ, mà ông từng dặn người khác tránh xa.",
+   "cap": "Cũng chính là thứ | mà ông từng dặn | người khác | *tránh xa.*"
+  }
+ ]
+}
