@@ -5,7 +5,7 @@ Chưa có gì được triển khai và chưa đăng ký dịch vụ nào. Các 
 ## Vercel và Supabase
 
 1. **Supabase**: tạo dự án, vùng Singapore. Hai kho ảnh `media` và `leads` được tạo tự động ở bước 3.
-2. Chạy `npm run env:init` để tạo `.env.local`, rồi dán 3 dòng lấy từ Supabase theo ghi chú trong tệp.
+2. Chạy `npm run env:init` để tạo `.env.local`, điền `SUPABASE_URL`, rồi chạy `npm run supabase`: lệnh hỏi mật khẩu database, chép dữ liệu trên máy lên và tạo kho ảnh (làm luôn bước 3). Lệnh dành cho vùng Singapore; vùng khác thì dán tay theo ghi chú trong tệp.
 3. Tạo bảng và kho ảnh:
 
    ```bash
