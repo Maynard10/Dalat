@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { contact } from "@/lib/contact"; import { PageHead } from "@/components/site/crumbs"; import { Paint } from "@/components/tools/tools"; 
+export const metadata: Metadata = { title: "Tính lượng sơn cần mua cho phòng", description: "Nhập kích thước phòng, trừ cửa, ra số lít và số thùng.", alternates: { canonical: "/cong-cu/luong-son" } };
+export default async function P() { const c = await contact(); return <><PageHead title="Cần mấy lít sơn?" crumbs={[["Công cụ", "/cong-cu"], ["Cần mấy lít sơn?", "/cong-cu/luong-son"]]}>Nhập kích thước phòng, trừ cửa, ra số lít và số thùng.</PageHead><Paint c={c} /></>; }

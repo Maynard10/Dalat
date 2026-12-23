@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-petrol-950: #03242e;
+  --color-petrol-900: #04303d;
+  --color-petrol-800: #053c4b;
+  --color-petrol-700: #06485a;
+  --color-petrol-500: #0b6b86;
+  --color-petrol-200: #a9c6cc;
+  --color-petrol-100: #d5e3e5;
+  --color-petrol-50: #e9f0f0;
+  --color-yellow-500: #ffb80a;
+  --color-yellow-400: #ffc83d;
+  --color-yellow-600: #eda300;
+  --color-yellow-100: #fff0c7;
+  --color-ivory: #f6f3ea;
+  --color-sand: #ebe6d8;
+  --color-line: #d8d5c8;
+  --color-ink: #10242b;
+  --color-muted: #4a6068;
+  --color-red-600: #c0261a;
+  --color-red-50: #fcebe8;
+  --color-green-600: #1a7443;
+  --color-green-400: #4fd18a;
+  --color-green-50: #e4f3ea;
+  --color-earth: #a9472a;
+  --color-shelf: #dfe5e3;
+
+  --font-sans: var(--font-latin), var(--font-viet), "Helvetica Neue", Arial, sans-serif;
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-full: 999px;
+  --shadow-pop: 0 18px 48px -16px rgb(3 36 46 / 0.38);
+  --shadow-card: 0 10px 24px -14px rgb(3 36 46 / 0.35);
+  --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@utility wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: 1rem; @media (min-width: 48rem) { padding-inline: 2rem; } }
+
+@layer base {
+  picture > source { display: none; }
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; font-size: 1rem; line-height: 1.55; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role="button"], summary, select, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-yellow-500); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-petrol-900); }
+  ::selection { background: var(--color-yellow-500); color: var(--color-petrol-900); }
+  dialog { margin: auto; max-width: none; max-height: none; padding: 0; border: 0; color: inherit; }
+  dialog::backdrop { background: rgb(3 36 46 / 0.6); }
+  html:has(dialog[open]) { overflow: hidden; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+}
+
+@layer components {
+
+  /* Chữ tiêu đề: Archivo nới ngang, đậm như chữ nổi trên biển hiệu */
+  .display, .h1, .h2, .prose h2 { font-weight: 850; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.08; }
+  .h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.25rem); }
+  .h2 { font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.4rem); }
+  .h3 { font-weight: 750; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .spec { font-stretch: 86%; font-variant-numeric: tabular-nums; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 font-bold rounded-md select-none text-center; min-height: 2.75rem; padding: 0.6rem 1.15rem; line-height: 1.2; transition: background-color .18s, color .18s, border-color .18s, transform .12s; }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; }
+  .btn-y { @apply bg-yellow-500 text-petrol-900; } .btn-y:hover { @apply bg-yellow-400; }
+  .btn-p { @apply bg-petrol-700 text-white; } .btn-p:hover { @apply bg-petrol-900; }
+  .btn-o { @apply border-2 border-petrol-700 text-petrol-700 bg-white; } .btn-o:hover { @apply bg-petrol-700 text-white; }
+  .btn-w { @apply border-2 border-white/60 text-white; } .btn-w:hover { @apply bg-white text-petrol-900 border-white; }
+  .btn-lg { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.0625rem; }
+  .btn-sm { min-height: 2.5rem; padding: .45rem .85rem; font-size: .9rem; }
+
+  .link, .prose a { @apply font-bold text-petrol-700 underline decoration-2 decoration-yellow-500 underline-offset-4; } .link:hover, .prose a:hover { @apply text-petrol-500; }
+  .field { @apply w-full bg-white border border-petrol-200 rounded-md px-3 text-ink; min-height: 2.9rem; font-size: 1rem; }
+  textarea.field { @apply py-2; }
+  .field:focus-visible { outline-offset: 0; }
+  .field[aria-invalid="true"] { @apply border-red-600; }
+  .lbl { @apply block font-bold text-[.95rem] mb-1; }
+  .tag { @apply inline-flex items-center gap-1 font-bold rounded-sm whitespace-nowrap; font-size: .8125rem; padding: .15rem .45rem; font-stretch: 90%; }
+
+  .prose { max-width: 68ch; font-size: 1.0625rem; line-height: 1.75; }
+  .prose h2 { font-size: 1.5rem; margin: 2.2em 0 .6em; } .prose p { margin: 0 0 1.1em; }
+  .prose ul { list-style: none; margin: 0 0 1.2em; } .prose li { position: relative; padding-left: 1.4rem; margin: .5em 0; }
+  .prose li::before { content: ""; position: absolute; left: 0; top: .68em; width: .7rem; height: .3rem; @apply bg-yellow-500; }
+  .prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.4em; font-size: 1rem; } .prose td, .prose th { @apply border-b border-line text-left; padding: .6rem .5rem; } .prose th { @apply bg-petrol-50; }
+
+  .noscroll { scrollbar-width: none; } .noscroll::-webkit-scrollbar { display: none; }
+  .skel { @apply bg-shelf rounded-sm; animation: skel 1.3s ease-in-out infinite alternate; }
+
+  /* Chữ ký thị giác: đường ống có khớp nối vàng, dùng cho quy trình các bước */
+  .pipe-x { position: relative; } .pipe-x::before { content: ""; position: absolute; left: 0; right: 0; top: 1rem; height: .75rem; @apply bg-petrol-500; }
+}
+
+@keyframes skel { to { opacity: .45; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { 40% { transform: scale(1.28); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes sheet { from { transform: translateY(24px); opacity: 0; } }
+@keyframes drip { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+@utility anim-rise { animation: rise .55s var(--ease-out) backwards; }
+@utility anim-pop { animation: pop .32s var(--ease-out); }
+@utility anim-fade { animation: fade .25s ease-out; }
+@utility anim-sheet { animation: sheet .28s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print { .no-print { display: none !important; } body { background: #fff; } }

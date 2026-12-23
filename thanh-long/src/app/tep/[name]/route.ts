@@ -1,0 +1,2 @@
+import { read } from "@/lib/storage";
+export async function GET(_: Request, { params }: { params: Promise<{ name: string }> }) { const { name } = await params, b = await read("public", name); return b ? new Response(new Uint8Array(b), { headers: { "Content-Type": name.endsWith("avif") ? "image/avif" : "image/webp", "Cache-Control": "public, max-age=31536000, immutable" } }) : new Response("Không tìm thấy", { status: 404 }); }

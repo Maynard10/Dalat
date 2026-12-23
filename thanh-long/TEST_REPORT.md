@@ -1,0 +1,74 @@
+# Kết quả kiểm thử
+
+Đo ngày 23/12/2026 trên bản build production, máy Windows 11, Microsoft Edge, Node.js 26. Chạy trên localhost, chưa đo trên hosting thật.
+
+## Lighthouse
+
+| Trang | Hiệu năng | Tiếp cận | SEO | Best practices | LCP | CLS | TBT | Dung lượng |
+|---|---|---|---|---|---|---|---|---|
+| Trang chủ, di động | 97 | 100 | 100 | 100 | 1,66s | 0 | 184ms | 723 KB |
+| Sản phẩm, di động | 99 | 100 | 100 | 100 | 1,28s | 0 | 95ms | 453 KB |
+| Ngành hàng, di động | 98 | 100 | 100 | 100 | 2,26s | 0 | 100ms | 425 KB |
+| Báo giá, di động | 100 | 100 | 100 | 100 | 0,98s | 0 | 87ms | 386 KB |
+| Tính tiền điện, di động | 99 | 100 | 100 | 100 | 0,95s | 0 | 119ms | 406 KB |
+| Trang chủ, máy tính | 100 | 100 | 100 | 100 | 0,34s | 0 | 0ms | 600 KB |
+| Sản phẩm, máy tính | 100 | 100 | 100 | 100 | 0,31s | 0 | 0ms | 441 KB |
+
+Di động mô phỏng 4G chậm, CPU chậm 4 lần. Ba dòng đầu là trung vị 3 lần đo, còn lại đo 1 lần. Kết quả dao động vài điểm giữa các lần: trước lần tối ưu font cuối, trang ngành hàng từng đo LCP 2,48s và 2,67s. Khi máy đang dựng ảnh 3D bằng GPU, trang chủ chỉ đo được 70; số đó bị loại vì đo lại lúc máy rảnh cho 95 trở lên.
+
+**INP chưa có số.** Chỉ đo được khi có khách thật dùng website.
+
+## Tự động
+
+| Bài | Kết quả |
+|---|---|
+| Kiểm tra kiểu, build | không lỗi, không cảnh báo |
+| Kiểm thử đơn vị (`test:unit`) | 36/36 |
+| Hành trình trên PostgreSQL nhúng (`test:e2e`) | 58/58 |
+| Hành trình qua kết nối PostgreSQL, có mã thiết lập | 59/59 |
+| 35 trang × 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 | 315 lượt, 0 vấn đề |
+| WCAG A, AA bằng axe, ở 1024 đến 1920 | 0 vi phạm |
+| Liên kết nội bộ | 130 liên kết, 0 hỏng |
+| Website thật khi chưa xác nhận sản phẩm nào | 62 lượt, 0 vấn đề |
+| 10 trang quản trị × 375, 1280 | 20 lượt, 0 tràn, 0 vi phạm WCAG A/AA |
+
+"Vấn đề" gồm: tràn ngang, lỗi console, ảnh vỡ, phản hồi lỗi, thiếu hoặc thừa tiêu đề chính.
+
+## Hành trình đã chạy trên trình duyệt thật
+
+Tìm "phi 27" rồi giữ đúng quy cách tới lúc gửi báo giá; dán danh sách; tra mã yêu cầu; nhân viên báo giá, chốt đơn; chiến dịch tự chạy, tự dừng, tạm dừng theo giờ; voucher không vượt số lượng khi nhiều người nhận cùng lúc; hai máy xác nhận một mã thì chỉ một máy thành công; chống spam; phân quyền nhân viên; thêm sản phẩm, ảnh; xuất nhập Excel; bốn cỡ poster.
+
+## Lỗi tìm thấy và đã sửa
+
+- Poster dọc bị lỗi khi tạo
+- Giới hạn nhận voucher quá chặt với khách dùng chung mạng di động
+- Tìm "ống phi 27" xếp phụ kiện lên trước ống
+- Tổng quan quản trị tràn ngang trên điện thoại
+- Nút chuyển banner bị che ở 1024px, số điện thoại gãy dòng
+- Icon báo giá rớt dòng ở 320px
+- Phòng mẫu hiện "Hỏi giá cả 0 món", ngành hàng trống lại mời bỏ lọc
+- Tải thừa 84 KB font mỗi trang
+
+## Chưa kiểm thử
+
+- Supabase thật (cơ sở dữ liệu và lưu ảnh), Vercel. Kết nối PostgreSQL mới thử với máy chủ giả lập tại chỗ
+- GA4, GTM, Google Ads, Meta, TikTok, Clarity với tài khoản thật
+- Safari trên iPhone, máy Android thật, trình đọc màn hình thật
+- Quét QR bằng camera thật, in tem trên máy in thật
+- Tải lớn nhiều người cùng lúc
+
+## Chạy lại
+
+```bash
+npm run build
+npm run test:serve
+```
+
+Mở cửa sổ khác:
+
+```bash
+npm run test:unit
+npm run test:e2e
+npm run test:sweep
+node e2e/lh.mjs /
+```

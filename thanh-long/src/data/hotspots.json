@@ -1,0 +1,204 @@
+{
+ "phong-khach": [
+  {
+   "slug": "bong-den-led-tron",
+   "x": 66.2,
+   "y": 44
+  },
+  {
+   "slug": "cong-tac-ba",
+   "x": 75.3,
+   "y": 47.4
+  },
+  {
+   "slug": "o-cam-doi",
+   "x": 71.6,
+   "y": 72.6
+  },
+  {
+   "slug": "o-cam-keo-dai",
+   "x": 76,
+   "y": 89.8
+  },
+  {
+   "slug": "den-led-am-tran",
+   "x": 32.7,
+   "y": -5.3
+  }
+ ],
+ "nha-bep": [
+  {
+   "slug": "voi-rua-bep",
+   "x": 51.3,
+   "y": 47.4
+  },
+  {
+   "slug": "xi-phong",
+   "x": 50,
+   "y": 74.9
+  },
+  {
+   "slug": "den-led-ban-nguyet",
+   "x": 78.2,
+   "y": 29.5
+  },
+  {
+   "slug": "o-cam-doi",
+   "x": 67.2,
+   "y": 46.5
+  },
+  {
+   "slug": "cong-tac-ba",
+   "x": 36,
+   "y": 46.2
+  },
+  {
+   "slug": "den-led-am-tran",
+   "x": 27.1,
+   "y": -12.6
+  }
+ ],
+ "phong-tam": [
+  {
+   "slug": "sen-cay-tam",
+   "x": 74.8,
+   "y": 30
+  },
+  {
+   "slug": "pheu-thoat-san",
+   "x": 77.8,
+   "y": 92.9
+  },
+  {
+   "slug": "bon-cau",
+   "x": 48.7,
+   "y": 74.1
+  },
+  {
+   "slug": "voi-xit-ve-sinh",
+   "x": 56.7,
+   "y": 60.5
+  },
+  {
+   "slug": "voi-lavabo",
+   "x": 28.2,
+   "y": 51.2
+  },
+  {
+   "slug": "chau-lavabo",
+   "x": 30.4,
+   "y": 56.8
+  },
+  {
+   "slug": "den-led-am-tran",
+   "x": 28.4,
+   "y": -13.9
+  }
+ ],
+ "phong-ngu": [
+  {
+   "slug": "bong-den-led-tron",
+   "x": 77,
+   "y": 44.4
+  },
+  {
+   "slug": "cong-tac-ba",
+   "x": 69.4,
+   "y": 53.8
+  },
+  {
+   "slug": "o-cam-doi",
+   "x": 33.7,
+   "y": 53.3
+  },
+  {
+   "slug": "den-led-am-tran",
+   "x": 29.9,
+   "y": -12.9
+  }
+ ],
+ "san-vuon": [
+  {
+   "slug": "voi-san-vuon",
+   "x": 39.8,
+   "y": 49.6
+  },
+  {
+   "slug": "ong-tuoi-vuon",
+   "x": 53.6,
+   "y": 50.3
+  },
+  {
+   "slug": "bec-tuoi",
+   "x": 76.3,
+   "y": 69.6
+  },
+  {
+   "slug": "may-bom-nuoc",
+   "x": 20.1,
+   "y": 71.4
+  },
+  {
+   "slug": "voi-xit-tuoi",
+   "x": 49.6,
+   "y": 96.7
+  },
+  {
+   "slug": "den-pha-led",
+   "x": 73.4,
+   "y": 16.9
+  }
+ ],
+ "cong-trinh": [
+  {
+   "slug": "tu-dien-am-tuong",
+   "x": 35.2,
+   "y": 42.5
+  },
+  {
+   "slug": "ong-ppr",
+   "x": 73.7,
+   "y": 54.9
+  },
+  {
+   "slug": "van-bi",
+   "x": 64.4,
+   "y": 34
+  },
+  {
+   "slug": "ong-upvc",
+   "x": 82.7,
+   "y": 40.5
+  },
+  {
+   "slug": "thang-nhom",
+   "x": 47.5,
+   "y": 44
+  },
+  {
+   "slug": "son-nuoc-noi-that",
+   "x": 14.9,
+   "y": 81.5
+  },
+  {
+   "slug": "con-lan-son",
+   "x": 23,
+   "y": 93
+  },
+  {
+   "slug": "may-khoan",
+   "x": 53.6,
+   "y": 62
+  },
+  {
+   "slug": "day-dien-don",
+   "x": 63,
+   "y": 69.1
+  },
+  {
+   "slug": "ong-luon-ruot-ga",
+   "x": 60.7,
+   "y": 99.2
+  }
+ ]
+}

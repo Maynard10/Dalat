@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { contact } from "@/lib/contact"; import { PageHead } from "@/components/site/crumbs"; import { Quote } from "@/components/shop/quote";
+export const metadata: Metadata = { title: "Báo giá vật tư điện nước công trình, gia đình", description: "Dán danh sách từ Excel, Zalo hoặc chọn sản phẩm, gửi một lần để Điện Nước Thành Long báo giá. Có mã theo dõi, không cần tài khoản.", alternates: { canonical: "/bao-gia" } };
+export default async function P() { return <><div className="no-print"><PageHead title="Lập danh sách, nhận báo giá" crumbs={[["Báo giá", "/bao-gia"]]}>Gửi nhiều món một lần. Không cần tài khoản, có mã để theo dõi.</PageHead></div><div className="wrap py-8 md:py-12"><Quote c={await contact()} /></div></>; }

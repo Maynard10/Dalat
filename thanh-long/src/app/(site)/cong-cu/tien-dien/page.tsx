@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { contact } from "@/lib/contact"; import { PageHead } from "@/components/site/crumbs"; import { Electric } from "@/components/tools/tools"; import { shop } from "@/lib/catalog";
+export const metadata: Metadata = { title: "Tính tiền điện sinh hoạt theo 5 bậc", description: "Nhập thiết bị trong nhà, xem số kWh và tiền điện mỗi tháng.", alternates: { canonical: "/cong-cu/tien-dien" } };
+export default async function P() { const c = await contact(); return <><PageHead title="Tiền điện mỗi tháng" crumbs={[["Công cụ", "/cong-cu"], ["Tiền điện mỗi tháng", "/cong-cu/tien-dien"]]}>Nhập thiết bị trong nhà, xem số kWh và tiền điện mỗi tháng.</PageHead><Electric c={c} vat={(await shop()).electric_vat} /></>; }

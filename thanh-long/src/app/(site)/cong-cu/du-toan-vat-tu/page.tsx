@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { contact } from "@/lib/contact"; import { PageHead } from "@/components/site/crumbs"; import { Estimate } from "@/components/tools/tools"; 
+export const metadata: Metadata = { title: "Dự toán vật tư điện nước cho nhà ở", description: "Ước lượng khối lượng dây, ống, công tắc, thiết bị theo số phòng.", alternates: { canonical: "/cong-cu/du-toan-vat-tu" } };
+export default async function P() { const c = await contact(); return <><PageHead title="Dự toán vật tư điện nước" crumbs={[["Công cụ", "/cong-cu"], ["Dự toán vật tư điện nước", "/cong-cu/du-toan-vat-tu"]]}>Ước lượng khối lượng dây, ống, công tắc, thiết bị theo số phòng.</PageHead><Estimate c={c} /></>; }

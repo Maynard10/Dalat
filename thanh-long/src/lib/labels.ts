@@ -1,0 +1,6 @@
+export const LEAD: Record<string, string> = { new: "Khách mới", contacted: "Đã liên hệ", quoted: "Đã báo giá", won: "Đã chốt đơn", followup: "Chăm sóc lại", lost: "Không mua" };
+export const KIND: Record<string, string> = { quote: "Báo giá", advice: "Tư vấn", photo: "Gửi ảnh", sourcing: "Nhờ tìm hàng", contact: "Liên hệ" };
+export const CAMP: Record<string, [string, string]> = { draft: ["Nháp", "bg-sand"], scheduled: ["Chờ chạy", "bg-petrol-100"], running: ["Đang chạy", "bg-green-600 text-white"], paused: ["Tạm dừng", "bg-yellow-100"], ended: ["Kết thúc", "bg-line"] };
+export const OFFER: Record<string, string> = { percent: "Giảm theo %", amount: "Giảm số tiền", bulk: "Mua nhiều giá tốt", combo: "Combo tiết kiệm", gift: "Mua hàng nhận quà", min_order: "Theo giá trị đơn hàng", trade: "Dành cho thợ", in_store: "Khuyến mãi tại cửa hàng", other: "Khác, theo mùa" };
+export const CUS: Record<string, string> = { "gia-dinh": "Gia đình", tho: "Thợ", "nha-thau": "Nhà thầu" };
+export const SRC: Record<string, string> = { truc_tiep: "Gõ thẳng, không rõ", google: "Google", google_maps: "Google Maps", facebook: "Facebook", tiktok: "TikTok", zalo: "Zalo", qr: "Mã QR", khach_chia_se: "Khách chia sẻ", gioi_thieu: "Khách giới thiệu" };

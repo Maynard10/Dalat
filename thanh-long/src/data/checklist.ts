@@ -1,0 +1,13 @@
+export const CHECK: { id: string; t: string; stages: { t: string; items: { n: string; s?: string; u?: string }[] }[] }[] = [
+  { id: "xay-moi", t: "Xây nhà mới", stages: [
+    { t: "Đi ống âm tường", items: [{ n: "Ống uPVC thoát nước", s: "ong-upvc", u: "cây" }, { n: "Ống PPR cấp nước", s: "ong-ppr", u: "cây" }, { n: "Co, tê, nối uPVC", s: "co-upvc" }, { n: "Keo dán ống", s: "keo-dan-ong", u: "lon" }, { n: "Ống luồn dây ruột gà", s: "ong-luon-ruot-ga", u: "cuộn" }, { n: "Đế âm tường" }, { n: "Tủ điện âm tường", s: "tu-dien-am-tuong" }] },
+    { t: "Kéo dây, thử nước", items: [{ n: "Dây điện đơn", s: "day-dien-don", u: "cuộn" }, { n: "Van khoá tổng", s: "van-bi" }, { n: "Băng tan", s: "bang-tan", u: "cuộn" }, { n: "Băng keo điện" }] },
+    { t: "Hoàn thiện", items: [{ n: "Sơn nước", s: "son-nuoc-noi-that", u: "thùng" }, { n: "Cọ, con lăn", s: "con-lan-son" }, { n: "Công tắc", s: "cong-tac-ba", u: "bộ" }, { n: "Ổ cắm", s: "o-cam-doi", u: "bộ" }, { n: "CB nhánh", s: "cb-tep" }, { n: "CB chống giật", s: "cb-chong-giat" }, { n: "Đèn âm trần", s: "den-led-am-tran", u: "bộ" }, { n: "Bồn cầu", s: "bon-cau", u: "bộ" }, { n: "Lavabo", s: "chau-lavabo" }, { n: "Sen tắm", s: "sen-cay-tam", u: "bộ" }, { n: "Phễu thoát sàn", s: "pheu-thoat-san" }] }] },
+  { id: "phong-tam", t: "Sửa phòng tắm", stages: [
+    { t: "Trước khi tháo", items: [{ n: "Băng tan", s: "bang-tan", u: "cuộn" }, { n: "Mỏ lết", s: "mo-let" }, { n: "Nút bịt ren phi 21" }] },
+    { t: "Thay mới", items: [{ n: "Vòi lavabo", s: "voi-lavabo", u: "bộ" }, { n: "Chậu lavabo", s: "chau-lavabo" }, { n: "Xi phông", s: "xi-phong" }, { n: "Sen cây tắm", s: "sen-cay-tam", u: "bộ" }, { n: "Vòi xịt vệ sinh", s: "voi-xit-ve-sinh", u: "bộ" }, { n: "Phễu thoát sàn", s: "pheu-thoat-san" }, { n: "Bồn cầu", s: "bon-cau", u: "bộ" }, { n: "Dây cấp nước mềm", u: "sợi" }] }] },
+  { id: "son-lai", t: "Sơn lại phòng", stages: [
+    { t: "Chuẩn bị", items: [{ n: "Bột trét", u: "bao" }, { n: "Giấy nhám" }, { n: "Băng keo giấy", u: "cuộn" }, { n: "Bạt che" }, { n: "Thang nhôm", s: "thang-nhom" }] }, { t: "Sơn", items: [{ n: "Sơn lót", u: "thùng" }, { n: "Sơn phủ nội thất", s: "son-nuoc-noi-that", u: "thùng" }, { n: "Con lăn", s: "con-lan-son" }, { n: "Cọ sơn", s: "co-son" }, { n: "Khay sơn" }] }] },
+  { id: "tuoi-vuon", t: "Hệ tưới vườn", stages: [
+    { t: "Nguồn nước", items: [{ n: "Máy bơm nước", s: "may-bom-nuoc" }, { n: "Phao cơ", s: "phao-co" }, { n: "Van bi", s: "van-bi" }] }, { t: "Đường ống và đầu tưới", items: [{ n: "Ống uPVC", s: "ong-upvc", u: "cây" }, { n: "Ống tưới mềm", s: "ong-tuoi-vuon", u: "cuộn" }, { n: "Béc tưới", s: "bec-tuoi", u: "bộ" }, { n: "Vòi xịt", s: "voi-xit-tuoi" }] }] },
+];

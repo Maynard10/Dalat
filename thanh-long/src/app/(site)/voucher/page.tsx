@@ -1,0 +1,2 @@
+import type { Metadata } from "next"; import { PageHead } from "@/components/site/crumbs"; import { Wallet } from "@/components/shop/voucher"; export const metadata: Metadata = { title: "Voucher của tôi", robots: { index: false } };
+export default function P() { return <><PageHead title="Voucher của tôi" crumbs={[["Voucher", "/voucher"]]}>Mở mã và đưa nhân viên quét khi đến cửa hàng.</PageHead><div className="wrap py-10"><Wallet /></div></>; }

@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { contact } from "@/lib/contact"; import { PageHead } from "@/components/site/crumbs"; import { Bulbs } from "@/components/tools/tools"; 
+export const metadata: Metadata = { title: "Tính số bóng đèn LED cho phòng", description: "Theo diện tích, công năng phòng và công suất bóng.", alternates: { canonical: "/cong-cu/so-bong-den" } };
+export default async function P() { const c = await contact(); return <><PageHead title="Cần mấy bóng đèn?" crumbs={[["Công cụ", "/cong-cu"], ["Cần mấy bóng đèn?", "/cong-cu/so-bong-den"]]}>Theo diện tích, công năng phòng và công suất bóng.</PageHead><Bulbs c={c} /></>; }

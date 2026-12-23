@@ -1,0 +1,2 @@
+import QR from "qrcode"; import { requireUser } from "@/lib/auth"; import { siteUrl } from "@/lib/config";
+export async function GET(req: Request) { await requireUser(); const t = new URL(req.url).searchParams.get("u") ?? ""; if (!t.startsWith(siteUrl)) return new Response("Chỉ tạo QR cho đường dẫn của website", { status: 400 }); return new Response(new Uint8Array(await QR.toBuffer(t, { width: 1024, margin: 2, color: { dark: "#04303d", light: "#ffffff" } })), { headers: { "Content-Type": "image/png", "Content-Disposition": 'attachment; filename="qr-thanh-long.png"' } }); }

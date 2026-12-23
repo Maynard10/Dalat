@@ -1,0 +1,16 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { notFound } from "next/navigation";
+import { getArticles, getCategories, getProducts, toCard } from "@/lib/catalog"; import { contact } from "@/lib/contact"; import { filter, inChild, one, type SP } from "@/lib/filter";
+import { Listing } from "@/components/shop/listing"; import { Crumbs } from "@/components/site/crumbs"; import { Img } from "@/components/ui/img";
+type P = { params: Promise<{ slug: string }>; searchParams: Promise<SP> };
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { slug } = await params, c = (await getCategories()).find((x) => x.slug === slug); return c ? { title: `${c.name} tại Pleiku, Gia Lai`, description: `${c.description} Xem mẫu, chọn quy cách và hỏi giá tại Điện Nước Thành Long, 498A Nguyễn Viết Xuân.`, alternates: { canonical: "/danh-muc/" + slug } } : {}; }
+export default async function Page({ params, searchParams }: P) {
+  const { slug } = await params, sp = await searchParams, [cats, all, arts, ct] = await Promise.all([getCategories(), getProducts(), getArticles(), contact()]), c = cats.find((x) => x.slug === slug); if (!c) notFound();
+  const mine = all.filter((p) => p.cat === slug), child = c.children.find((k) => k.name === one(sp.nhom)), { items, facets } = filter(child ? inChild(mine, child.q) : mine, sp), rel = arts.filter((a) => a.products.some((s) => mine.some((p) => p.slug === s))).slice(0, 3);
+  return (<>
+    <div className="bg-shelf border-b-8 border-petrol-700"><div className="wrap relative"><Crumbs items={[["Ngành hàng", "/danh-muc"], [c.name, "/danh-muc/" + slug]]} /><div className="grid grid-cols-[1fr_7.5rem] md:grid-cols-[1fr_20rem] gap-4 items-end"><div className="pt-2 pb-7 md:pb-10"><h1 className="h1">{c.name}</h1><p className="mt-3 text-lg max-w-[52ch]">{c.description}</p></div><Img src={c.image} alt="" priority sizes="320px" className="w-full h-32 md:h-60 object-contain object-bottom" /></div></div></div>
+    <div className="wrap py-7 md:py-10">
+      {c.children.length > 0 && <nav aria-label="Nhóm hàng" className="flex gap-2 overflow-x-auto noscroll max-md:-mx-4 max-md:px-4 mb-8"><Link scroll={false} href={"/danh-muc/" + slug} aria-current={!child ? "true" : undefined} className={`btn shrink-0 ${!child ? "btn-p" : "btn-o"}`}>Tất cả</Link>{c.children.map((k) => <Link scroll={false} key={k.name} href={`/danh-muc/${slug}?nhom=${encodeURIComponent(k.name)}`} aria-current={child === k ? "true" : undefined} className={`btn shrink-0 ${child === k ? "btn-p" : "btn-o"}`}>{k.name}</Link>)}</nav>}
+      <Listing items={items.map(toCard)} c={ct} facets={facets} list={"danh-muc:" + slug} />
+      {(c.guide || rel.length > 0) && <section className="grid md:grid-cols-2 gap-8 md:gap-14 mt-16 border-t-4 border-petrol-700 pt-8">{c.guide && <div><h2 className="h2">Chọn thế nào cho đúng?</h2><p className="mt-3 text-lg">{c.guide}</p></div>}{rel.length > 0 && <div><h2 className="h3 mb-2">Đọc thêm trước khi mua</h2><ul>{rel.map((a) => <li key={a.id} className="border-b border-line"><Link href={"/goc-tu-van/" + a.slug} className="block py-3 font-bold text-petrol-700 hover:underline underline-offset-4">{a.title}</Link></li>)}</ul></div>}</section>}
+    </div></>);
+}

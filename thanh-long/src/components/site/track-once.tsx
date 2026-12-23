@@ -1,0 +1,2 @@
+"use client"; import { useEffect, useRef } from "react"; import { store, track } from "@/lib/client";
+export function TrackOnce({ name, item, label, seen }: { name: string; item?: string; label?: string; seen?: string }) { const d = useRef(false); useEffect(() => { if (d.current) return; d.current = true; if (!name.startsWith("search") || label) track(name, { item, label }); if (seen && item) store.seen(item, seen); }, [name, item, label, seen]); return null; }

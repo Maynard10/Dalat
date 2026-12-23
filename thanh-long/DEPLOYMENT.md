@@ -1,0 +1,54 @@
+# Đưa lên mạng
+
+Chưa có gì được triển khai và chưa đăng ký dịch vụ nào. Các bước dưới đây do chủ cửa hàng quyết định.
+
+## Vercel và Supabase
+
+1. **Supabase**: tạo dự án, vùng Singapore. Vào Storage tạo hai bucket: `media` (public) và `leads` (private).
+2. Chép `.env.example` thành `.env.local`, điền phần Bắt buộc.
+3. Tạo bảng:
+
+   ```bash
+   npm run db:migrate
+   ```
+
+4. **Vercel**: nhập repo, đặt Root Directory là `thanh-long`, điền cùng các biến môi trường, chọn vùng `sin1`, triển khai.
+5. Mở `/quan-tri` ngay, nhập `ADMIN_SETUP_TOKEN` để tạo tài khoản chủ cửa hàng. Trang này tự khoá sau đó.
+6. Vào Sản phẩm, xác nhận các món có bán. Trước bước này web thật chưa hiện sản phẩm nào.
+7. Trỏ tên miền, kiểm tra `/robots.txt` và `/sitemap.xml` có đúng tên miền.
+
+Đổi `NEXT_PUBLIC_SITE_URL` thì phải build lại.
+
+## Máy chủ riêng (VPS)
+
+Cần Node.js 22, PostgreSQL 15. `npm ci && npm run build && npm start`, đặt Nginx phía trước để có HTTPS. Không điền biến Supabase thì ảnh lưu trong `.data/`, nhớ sao lưu thư mục này. Nginx phải ghi đè `X-Forwarded-For` để chống spam hoạt động đúng.
+
+## Quên mật khẩu
+
+```bash
+npm run admin:reset -- email@cuahang.vn
+```
+
+## Chi phí vận hành
+
+Giá tra ngày 23/12/2026, chưa gồm thuế. Kiểm tra lại trang giá trước khi đăng ký.
+
+| Khoản | Khởi đầu | Ổn định |
+|---|---|---|
+| Vercel | Pro 20 USD/tháng | 20 USD/tháng |
+| Supabase | Miễn phí, 500 MB; tự tạm dừng nếu một tuần không ai dùng | Pro 25 USD/tháng, 8 GB, không tạm dừng |
+| Tên miền .vn | khoảng 650.000đ năm đầu | khoảng 470.000đ/năm |
+| **Cộng mỗi tháng** | **khoảng 20 USD + tên miền** | **khoảng 45 USD + tên miền** |
+
+- Gói Hobby của Vercel miễn phí nhưng chỉ cho mục đích cá nhân, không dùng cho cửa hàng.
+- Muốn rẻ hơn: một VPS chạy cả website và PostgreSQL. Đổi lại phải tự lo cập nhật, sao lưu.
+- Không có phí theo đơn hàng, theo voucher hay phí AI.
+
+Nguồn: [Vercel Pricing](https://vercel.com/pricing), [Vercel Hobby](https://vercel.com/docs/plans/hobby), [Supabase Pricing](https://supabase.com/pricing), [bảng giá tên miền Sapo](https://www.sapo.vn/bang-gia-dang-ky-ten-mien.html) (trang không ghi ngày cập nhật).
+
+## Trước khi mở cho khách
+
+- [ ] Xong mục "Cần trước khi mở website" trong CAN_BO_SUNG.md
+- [ ] Gửi thử một yêu cầu, một ảnh, một voucher trên điện thoại thật
+- [ ] `SHOW_DEMO_DATA` để trống hoặc `false`
+- [ ] Chạy PageSpeed Insights trên tên miền thật

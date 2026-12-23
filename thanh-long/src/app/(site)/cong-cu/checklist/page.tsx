@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import { contact } from "@/lib/contact"; import { PageHead } from "@/components/site/crumbs"; import { Checklist } from "@/components/tools/tools"; 
+export const metadata: Metadata = { title: "Checklist vật tư xây nhà, sửa nhà", description: "Tick món cần theo từng giai đoạn rồi gửi hỏi giá một lần.", alternates: { canonical: "/cong-cu/checklist" } };
+export default async function P() { const c = await contact(); return <><PageHead title="Checklist vật tư" crumbs={[["Công cụ", "/cong-cu"], ["Checklist vật tư", "/cong-cu/checklist"]]}>Tick món cần theo từng giai đoạn rồi gửi hỏi giá một lần.</PageHead><Checklist c={c} /></>; }
