@@ -5,6 +5,8 @@ const T = ["settings", "users", "categories", "products", "banners", "campaigns"
 const url = process.env.DATABASE_URL, src = process.env.DEMO_DB_DIR || ".data/pg", tmp = ".data/pg-chep"; if (!url) { console.error("Chưa có DATABASE_URL trong .env.local."); process.exit(1); }
 const sql = postgres(url, { max: 1, prepare: false, connect_timeout: 15, onnotice: () => {} }); let code = 0;
 try {
+  const [{ co }] = await sql`select to_regclass('public.products') is not null co`;
+  if (!co) await sql.begin(async (tx) => { await tx.unsafe("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now()); alter table schema_migrations enable row level security"); for (const f of fs.readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort()) { await tx.unsafe(fs.readFileSync("supabase/migrations/" + f, "utf8")); await tx`insert into schema_migrations(name) values(${f})`; } });
   const [{ n }] = await sql`select count(*)::int n from products`; if (n) throw new Error(`Nơi nhận đã có ${n} sản phẩm nên không chép đè.`);
   // website có thể đang mở .data/pg, nên đọc từ bản sao
   fs.rmSync(tmp, { recursive: true, force: true }); fs.cpSync(src, tmp, { recursive: true, filter: (f) => path.basename(f) !== "postmaster.pid" }); const pg = await PGlite.create(tmp);

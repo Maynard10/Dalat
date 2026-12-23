@@ -12,7 +12,7 @@ Chưa có gì được triển khai và chưa đăng ký dịch vụ nào. Các 
    npm run db:migrate
    ```
 
-   Đã có dữ liệu thật trên máy thì chạy `npm run db:push` **trước** `db:migrate` để chép nguyên lên. Lệnh cần bảng đã có sẵn và sẽ dừng nếu nơi nhận đã có sản phẩm.
+   Đã có dữ liệu thật trên máy thì chạy `npm run db:push` **trước** `db:migrate` để chép nguyên lên. Lệnh tự tạo bảng nếu chưa có và dừng lại nếu nơi nhận đã có sản phẩm. Sau đó chạy `db:migrate` để tạo kho ảnh.
 
 4. **Vercel**: nhập repo, đặt Root Directory là `thanh-long`, điền cùng các biến môi trường, chọn vùng `sin1`, triển khai.
 5. Mở `/quan-tri` ngay, nhập `ADMIN_SETUP_TOKEN` để tạo tài khoản chủ cửa hàng. Trang này tự khoá sau đó.
