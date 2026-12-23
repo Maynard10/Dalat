@@ -4,9 +4,9 @@ Chưa có gì được triển khai và chưa đăng ký dịch vụ nào. Các 
 
 ## Vercel và Supabase
 
-1. **Supabase**: tạo dự án, vùng Singapore. Vào Storage tạo hai bucket: `media` (public) và `leads` (private).
-2. Chép `.env.example` thành `.env.local`, điền phần Bắt buộc.
-3. Tạo bảng:
+1. **Supabase**: tạo dự án, vùng Singapore. Hai kho ảnh `media` và `leads` được tạo tự động ở bước 3.
+2. Chạy `npm run env:init` để tạo `.env.local`, rồi dán 3 dòng lấy từ Supabase theo ghi chú trong tệp.
+3. Tạo bảng và kho ảnh:
 
    ```bash
    npm run db:migrate

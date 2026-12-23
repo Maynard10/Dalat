@@ -5,12 +5,14 @@ import { randomUUID } from "node:crypto";
 
 /** Lưu tệp: Supabase Storage khi có cấu hình, ngược lại là thư mục .data/uploads trên máy. */
 const SB = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+// Khoá mới (sb_secret_…) đọc ở apikey, khoá cũ (JWT) đọc ở Authorization
+const AUTH = { apikey: KEY ?? "", Authorization: `Bearer ${KEY}` };
 const DIR = path.join(process.cwd(), ".data/uploads");
 export const storageReady = !!(SB && KEY) || !process.env.VERCEL;
 
 async function put(bucket: "public" | "private", name: string, body: Buffer, mime: string) {
   if (SB && KEY) {
-    const r = await fetch(`${SB}/storage/v1/object/${bucket === "public" ? "media" : "leads"}/${name}`, { method: "POST", headers: { Authorization: `Bearer ${KEY}`, "Content-Type": mime, "Cache-Control": "31536000", "x-upsert": "true" }, body: new Uint8Array(body) });
+    const r = await fetch(`${SB}/storage/v1/object/${bucket === "public" ? "media" : "leads"}/${name}`, { method: "POST", headers: { ...AUTH, "Content-Type": mime, "Cache-Control": "31536000", "x-upsert": "true" }, body: new Uint8Array(body) });
     if (!r.ok) throw new Error("Không lưu được tệp (" + r.status + ")");
     return;
   }
@@ -18,7 +20,7 @@ async function put(bucket: "public" | "private", name: string, body: Buffer, mim
 }
 export async function read(bucket: "public" | "private", name: string): Promise<Buffer | null> {
   if (!/^[\w.-]+$/.test(name)) return null;
-  if (SB && KEY) { const r = await fetch(`${SB}/storage/v1/object/${bucket === "public" ? "media" : "leads"}/${name}`, { headers: { Authorization: `Bearer ${KEY}` } }); return r.ok ? Buffer.from(await r.arrayBuffer()) : null; }
+  if (SB && KEY) { const r = await fetch(`${SB}/storage/v1/object/${bucket === "public" ? "media" : "leads"}/${name}`, { headers: { ...AUTH } }); return r.ok ? Buffer.from(await r.arrayBuffer()) : null; }
   return fs.readFile(path.join(DIR, bucket, name)).catch(() => null);
 }
 /** Ảnh công khai: sharp giải mã lại (loại bỏ EXIF, mã nhúng) và tạo sẵn các cỡ cho <Img>. */
@@ -39,4 +41,14 @@ export async function savePrivate(file: File) {
   const name = randomUUID() + "." + ext; await put("private", name, body, mime);
   return { path: name, mime, size: body.length, name: file.name.slice(0, 120) };
 }
-export async function removePrivate(name: string) { if (!/^[\w.-]+$/.test(name)) return; if (SB && KEY) { await fetch(`${SB}/storage/v1/object/leads/${name}`, { method: "DELETE", headers: { Authorization: `Bearer ${KEY}` } }); return; } await fs.rm(path.join(DIR, "private", name), { force: true }); }
+export async function removePrivate(name: string) { if (!/^[\w.-]+$/.test(name)) return; if (SB && KEY) { await fetch(`${SB}/storage/v1/object/leads/${name}`, { method: "DELETE", headers: { ...AUTH } }); return; } await fs.rm(path.join(DIR, "private", name), { force: true }); }
+/** Tạo hai kho tệp nếu chưa có: media (công khai) và leads (riêng tư). */
+export async function ensureBuckets() {
+  if (!SB || !KEY) return false;
+  for (const [id, open] of [["media", true], ["leads", false]] as const) {
+    if ((await fetch(`${SB}/storage/v1/bucket/${id}`, { headers: AUTH })).ok) continue;
+    const r = await fetch(`${SB}/storage/v1/bucket`, { method: "POST", headers: { ...AUTH, "Content-Type": "application/json" }, body: JSON.stringify({ id, name: id, public: open, file_size_limit: 10485760 }) });
+    if (!r.ok) throw new Error(`Không tạo được kho ${id} (${r.status}). Kiểm tra SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY.`);
+  }
+  return true;
+}
