@@ -32,6 +32,18 @@ Di động mô phỏng 4G chậm, CPU chậm 4 lần. Ba dòng đầu là trung 
 | Website thật khi chưa xác nhận sản phẩm nào | 62 lượt, 0 vấn đề |
 | 10 trang quản trị × 375, 1280 | 20 lượt, 0 tràn, 0 vi phạm WCAG A/AA |
 
+### Đo lại ngày 24/12/2026, sau khi thêm tài khoản khách và 86 sản phẩm có giá
+
+| Bài | Kết quả |
+|---|---|
+| Kiểm thử đơn vị | 36/36 |
+| Hành trình chính, PostgreSQL nhúng và PostgreSQL qua kết nối | 58/58 và 59/59 |
+| Tài khoản khách (`test:account`), trên cả hai loại | 33/33 mỗi loại |
+| 36 trang × 320, 390, 768, 1024, 1440, kèm axe | 0 vấn đề |
+| Website khi chưa xác nhận sản phẩm nào, 32 trang × 390, 1440 | 0 vấn đề, 86 món thị trường không lộ ra |
+
+Lần quét đầu có 5 lỗi tải tài nguyên do mạng của máy đổi giữa chừng (`ERR_NETWORK_CHANGED`) ở cỡ 320 và 390. Quét lại hai cỡ này thì sạch. Lighthouse chưa đo lại sau thay đổi này. Tài khoản khách chưa thử tạo trên Supabase thật.
+
 "Vấn đề" gồm: tràn ngang, lỗi console, ảnh vỡ, phản hồi lỗi, thiếu hoặc thừa tiêu đề chính.
 
 ## Hành trình đã chạy trên trình duyệt thật

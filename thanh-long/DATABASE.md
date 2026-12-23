@@ -10,6 +10,7 @@ PostgreSQL 15 trở lên. Cấu trúc ở `supabase/migrations/0001_init.sql`. T
 | `banners` | thanh thông báo, banner lớn, banner phụ, có giờ bật tắt |
 | `campaigns`, `campaign_products` | chiến dịch và sản phẩm áp dụng |
 | `vouchers` | mỗi mã một dòng, mỗi thiết bị một mã cho mỗi chiến dịch |
+| `customers`, `customer_sessions` | tài khoản khách, không bắt buộc. Mật khẩu và phiên đã băm, `lists` giữ danh sách báo giá, đã lưu, quan tâm |
 | `leads`, `lead_items`, `lead_notes`, `attachments` | yêu cầu của khách |
 | `articles` | bài tư vấn |
 | `events` | sự kiện đo lường, không có thông tin cá nhân |
@@ -21,6 +22,7 @@ PostgreSQL 15 trở lên. Cấu trúc ở `supabase/migrations/0001_init.sql`. T
 - Trạng thái chiến dịch **tính theo giờ hiện tại** khi đọc (nháp, chờ chạy, đang chạy, tạm dừng, kết thúc), không cần tác vụ hẹn giờ hay deploy lại.
 - Phát voucher khoá dòng chiến dịch nên không vượt số lượng. Dùng voucher là một câu `UPDATE … where status='claimed'` nên hai người bấm cùng lúc chỉ một người thành công.
 - `leads.won_at` ghi lần đầu chuyển sang Đã chốt đơn. Doanh thu trên Tổng quan lấy từ `order_value` của các dòng này.
+- `leads.customer_id` chỉ có khi khách gửi lúc đang đăng nhập, hoặc tự thêm bằng mã yêu cầu và số điện thoại. Không tự nối theo số điện thoại vì số chưa được xác minh. Xoá tài khoản thì cột này về trống, yêu cầu vẫn còn.
 - RLS bật ở mọi bảng, không có policy nào: khoá công khai của Supabase không đọc được gì. Chỉ máy chủ website đọc ghi.
 
 ## Sao lưu

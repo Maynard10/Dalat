@@ -3,8 +3,9 @@
 ## Cần trước khi mở website
 
 - [ ] 0905 065 477 có dùng Zalo không? Nút Zalo đang bật theo số này. Không dùng thì tắt trong Cài đặt.
-- [ ] Món nào thật sự có bán. 52 sản phẩm hiện tại là **mẫu phổ thông, không giá, không thương hiệu**.
+- [ ] Món nào thật sự có bán. Đang có 52 món mẫu không giá và 86 món có thương hiệu kèm giá tham khảo thị trường (`data/san-pham-thi-truong.xlsx`), tất cả đều chưa xác nhận.
 - [ ] Ba ngành chưa thấy trên biển hiệu: Thiết bị vệ sinh, Máy bơm nước, Tưới tiêu. Có bán không?
+- [ ] Đối chiếu 86 giá đề xuất với giá nhập. Shopee chặn tra cứu tự động nên giá lấy từ website bán lẻ khác. Khóa Việt Tiệp 1466/45 và hai bộ công tắc Panasonic cần xem kỹ nhất.
 - [ ] Giá bán của ít nhất 20 món hay được hỏi.
 - [ ] Chính sách giao hàng, đổi trả, bảo hành. Trang chính sách hiện ghi rõ là chưa công bố.
 - [ ] Người phụ trách trả lời yêu cầu và thời gian trả lời.

@@ -3,7 +3,7 @@ import { useSyncExternalStore } from "react";
 import type { QuoteItem } from "./types";
 
 /* ---------- Lưu trên máy khách: không cần tài khoản ---------- */
-type Store = { quote: QuoteItem[]; liked: string[]; compare: string[]; recent: string[]; cats: Record<string, number>; saved: { name: string; at: number; items: QuoteItem[] }[] };
+export type Store = { quote: QuoteItem[]; liked: string[]; compare: string[]; recent: string[]; cats: Record<string, number>; saved: { name: string; at: number; items: QuoteItem[] }[] };
 const empty: Store = { quote: [], liked: [], compare: [], recent: [], cats: {}, saved: [] };
 const KEY = "tl:v1";
 let state: Store = empty, ready = false;
@@ -15,6 +15,7 @@ export function useStore<T>(pick: (s: Store) => T): T {
 }
 export const store = {
   get: () => { load(); return state; }, set,
+  watch(f: () => void) { subs.add(f); return () => void subs.delete(f); },
   add(it: Omit<QuoteItem, "key">) { load(); const key = (it.slug ?? it.name) + "|" + it.spec; const ex = state.quote.find((x) => x.key === key); set({ quote: ex ? state.quote.map((x) => (x.key === key ? { ...x, qty: x.qty + it.qty } : x)) : [...state.quote, { ...it, key }] }); },
   toggle(k: "liked" | "compare", slug: string) { load(); const on = !state[k].includes(slug); if (k === "compare" && on && state.compare.length >= 4) { toast("Chỉ so sánh tối đa 4 sản phẩm"); return false; } set({ [k]: on ? [...state[k], slug] : state[k].filter((x) => x !== slug) }); return on; },
   seen(slug: string, cat: string) { load(); set({ recent: [slug, ...state.recent.filter((x) => x !== slug)].slice(0, 12), cats: { ...state.cats, [cat]: (state.cats[cat] ?? 0) + 1 } }); },

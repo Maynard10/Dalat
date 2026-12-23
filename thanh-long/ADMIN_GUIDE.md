@@ -13,6 +13,7 @@ Vào `tenmien/quan-tri`. Dùng được trên điện thoại.
 
 - **Lần đầu:** mở Sản phẩm, tick các món cửa hàng có bán, chọn **Xác nhận cửa hàng có bán**. Món chưa xác nhận không hiện trên web thật.
 - **Sửa giá nhiều món:** Xuất Excel, sửa cột Giá bán, nhập lại file. Trùng mã hàng thì cập nhật.
+- **86 món thị trường (mã TT-…):** giá khảo sát từ website bán lẻ ngày 24/12/2026, chưa phải giá cửa hàng. Mở `data/san-pham-thi-truong.xlsx`, so với giá nhập ở trang "Nguồn giá", sửa cột Giá bán, đổi "Cửa hàng có bán" thành Có rồi nhập lại.
 - Không nhập giá thì khách thấy "Giá theo báo giá".
 - Giá cũ chỉ nhập khi cửa hàng từng bán đúng giá đó.
 - Hết hàng: chọn Tạm hết. Ngừng bán: Ẩn. Hạn chế xoá.
@@ -50,5 +51,9 @@ Dùng camera điện thoại quét mã QR trên máy khách (điện thoại c�
 ## Tài khoản
 
 Mỗi người một tài khoản. Nhân viên không xuất được dữ liệu khách, không xoá, không đổi cài đặt. Ai nghỉ việc thì bấm **Khoá**.
+
+### Tài khoản khách
+
+Khách tự tạo trên website, không bắt buộc. Vào **Khách hàng → Tài khoản khách** để tìm, khoá hoặc đặt lại mật khẩu. Website không gửi SMS nên khi khách gọi báo quên, hãy gọi lại đúng số đã đăng ký rồi mới đọc mật khẩu tạm.
 
 Quên mật khẩu chủ cửa hàng: nhờ người kỹ thuật, xem DEPLOYMENT.md.

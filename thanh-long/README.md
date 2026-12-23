@@ -25,6 +25,9 @@ Chế độ thử lưu dữ liệu trong `.data/`. Xoá `.data/pg` để làm l�
 | `npm run typecheck` | kiểm tra kiểu |
 | `npm run test:unit` | tìm kiếm, tách danh sách, tiền điện, giờ mở cửa |
 | `npm run test:e2e` | hành trình khách và quản trị trên trình duyệt thật (chạy `npm run test:serve` trước, dùng Microsoft Edge) |
+| `npm run test:account` | tài khoản khách, chạy sau `test:e2e` |
+| `npm run sheet:market` | tạo lại sheet sản phẩm thị trường kèm nguồn giá |
+| `npm run db:import -- file.xlsx` | nhập sheet sản phẩm vào cơ sở dữ liệu đang cấu hình |
 | `npm run test:sweep` | quét mọi trang: tràn ngang, lỗi console, ảnh vỡ, WCAG |
 
 ## Cấu trúc

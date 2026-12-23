@@ -9,12 +9,15 @@
     "db:migrate": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/migrate.mts",
     "test:unit": "tsx --conditions=react-server e2e/unit.mts",
     "test:e2e": "node e2e/journey.mjs",
+    "test:account": "node e2e/account.mjs",
     "test:sweep": "node e2e/sweep.mjs 390,1440 axe",
     "typecheck": "tsc --noEmit",
     "admin:reset": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/reset-password.mts",
     "test:serve": "bash scripts/serve-test.sh",
     "env:init": "node scripts/env-init.mjs",
     "db:push": "tsx --env-file-if-exists=.env.local scripts/push-data.mts",
+    "db:import": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/import-sheet.mts",
+    "sheet:market": "tsx --conditions=react-server scripts/market-sheet.mts",
     "supabase": "node scripts/connect-supabase.mjs"
   },
   "dependencies": {

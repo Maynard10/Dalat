@@ -1,6 +1,6 @@
 "use server";
 import { redirect } from "next/navigation"; import { revalidatePath } from "next/cache"; import { z } from "zod";
-import { q, tx } from "@/lib/db"; import { bust } from "@/lib/cache"; import { createSession, endSession, hashPassword, requireUser, verifyPassword } from "@/lib/auth"; import { limited } from "@/lib/guard"; import { fromLocalInput, slugify, cleanPhone, phoneOk } from "@/lib/format"; import { saveImage, storageReady } from "@/lib/storage"; import { redeem } from "@/lib/vouchers"; import { saveSettings } from "@/lib/config"; import type { Faq, Spec } from "@/lib/types";
+import { q, tx } from "@/lib/db"; import { bust } from "@/lib/cache"; import { createSession, endSession, hashPassword, requireUser, verifyPassword } from "@/lib/auth"; import { code, limited } from "@/lib/guard"; import { fromLocalInput, slugify, cleanPhone, phoneOk } from "@/lib/format"; import { saveImage, storageReady } from "@/lib/storage"; import { redeem } from "@/lib/vouchers"; import { saveSettings } from "@/lib/config"; import type { Faq, Spec } from "@/lib/types";
 import { importRows } from "@/lib/import";
 
 export type R = { ok?: string; err?: string } | null;
@@ -26,6 +26,9 @@ export async function setup(_: R, f: FormData): Promise<R> {
 export async function logout() { await endSession(); redirect("/quan-tri/dang-nhap"); }
 export async function addUser(_: R, f: FormData): Promise<R> { await requireUser("owner"); const e = Em.safeParse(f.get("email")), p = Pw.safeParse(f.get("password")); if (!e.success || !p.success) return { err: (e.error ?? p.error)!.issues[0].message }; try { await q("insert into users(email,name,role,password_hash) values($1,$2,$3,$4)", [e.data, s(f, "name", 80) || e.data, s(f, "role") === "owner" ? "owner" : "staff", await hashPassword(p.data)]); return done("Đã thêm tài khoản"); } catch (x) { return fail(x); } }
 export async function toggleUser(f: FormData) { const me = await requireUser("owner"), id = uuid.parse(f.get("id")); if (id !== me.id) { await q("update users set active=not active where id=$1", [id]); await q("delete from sessions where user_id=$1", [id]); } done(""); }
+/* Tài khoản khách */
+export async function toggleCustomer(f: FormData) { await requireUser("owner"); const id = uuid.parse(f.get("id")); await q("update customers set active=not active where id=$1", [id]); await q("delete from customer_sessions where customer_id=$1", [id]); revalidatePath("/quan-tri/tai-khoan-khach"); }
+export async function resetCustomer(_: R, f: FormData): Promise<R> { await requireUser("owner"); const id = uuid.parse(f.get("id")), p = code(10); await q("update customers set password_hash=$1 where id=$2", [await hashPassword(p), id]); await q("delete from customer_sessions where customer_id=$1", [id]); return { ok: `Mật khẩu tạm: ${p}. Đọc cho khách rồi dặn khách đổi lại.` }; }
 export async function changePassword(_: R, f: FormData): Promise<R> { const me = await requireUser(), p = Pw.safeParse(f.get("password")); if (!p.success) return { err: p.error.issues[0].message }; const [u] = await q<{ password_hash: string }>("select password_hash from users where id=$1", [me.id]); if (!(await verifyPassword(String(f.get("old") ?? ""), u.password_hash))) return { err: "Mật khẩu hiện tại chưa đúng" }; await q("update users set password_hash=$1 where id=$2", [await hashPassword(p.data), me.id]); await q("delete from sessions where user_id=$1", [me.id]); await createSession(me.id); return { ok: "Đã đổi mật khẩu. Các máy khác phải đăng nhập lại." }; }
 
 /* ---- Ảnh ---- */

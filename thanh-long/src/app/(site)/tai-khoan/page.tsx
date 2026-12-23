@@ -1,0 +1,10 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { PageHead } from "@/components/site/crumbs"; import { currentCustomer, myLeads } from "@/lib/customer"; import { AuthForms, MyAccount } from "@/components/account/account"; import { shop } from "@/lib/catalog"; import { phoneFmt } from "@/lib/config";
+export const metadata: Metadata = { title: "Tài khoản", robots: { index: false } };
+export default async function P({ searchParams }: { searchParams: Promise<{ moi?: string }> }) {
+  const [me, s, sp] = await Promise.all([currentCustomer(), shop(), searchParams]);
+  if (me) return <><PageHead title={`Chào ${me.name}`} crumbs={[["Tài khoản", "/tai-khoan"]]}>Yêu cầu đã gửi và các danh sách của bạn, mở máy nào cũng thấy.</PageHead><div className="wrap py-8 md:py-12"><MyAccount leads={(await myLeads(me.id)).map((l) => ({ ...l, created_at: new Date(l.created_at).toISOString() }))} /></div></>;
+  return <><PageHead title="Tài khoản" crumbs={[["Tài khoản", "/tai-khoan"]]}>Không bắt buộc. Bạn vẫn hỏi giá, gửi ảnh và lưu sản phẩm được mà không cần đăng nhập.</PageHead>
+    <div className="wrap py-8 md:py-12 grid lg:grid-cols-[1fr_24rem] gap-10 lg:gap-16 items-start"><AuthForms start={sp.moi === "1" ? "moi" : "cu"} phone={phoneFmt(s.phone)} tel={s.phone} />
+      <aside><h2 className="h3">Có tài khoản thì thêm được gì?</h2><ul className="mt-4 grid gap-4">{[["Xem lại mọi báo giá", "Trạng thái và giá cửa hàng trả lời nằm một chỗ, không phải nhớ mã."], ["Giữ danh sách khi đổi máy", "Lập trên điện thoại ở công trình, mở tiếp trên máy tính ở nhà."], ["Đỡ gõ lại", "Tên, số điện thoại và khu vực điền sẵn mỗi lần hỏi giá."]].map(([t, d]) => <li key={t} className="border-l-4 border-yellow-500 pl-4"><p className="font-bold">{t}</p><p className="text-muted">{d}</p></li>)}</ul>
+        <div className="mt-8 pt-6 border-t border-line"><p className="font-bold">Không muốn tạo tài khoản?</p><p className="mt-2 flex flex-wrap gap-2"><Link href="/bao-gia" className="btn btn-o btn-sm">Hỏi giá luôn</Link><Link href="/bao-gia/tra-cuu" className="btn btn-o btn-sm">Tra báo giá bằng mã</Link></p></div></aside></div></>;
+}

@@ -22,13 +22,15 @@ const cut = { petrol: "bg-petrol-800 text-white", yellow: "bg-yellow-500 text-pe
 
 export default async function Home() {
   const [s, cats, all, banners, live, arts, pop] = await Promise.all([shop(), getCategories(), getProducts(), getBanners(), liveCampaigns(), getArticles(), popularSlugs()]);
-  const st = openState(s), c = { phone: s.phone, zalo: s.zalo_on ? s.zalo : "" }, ss = season(), by = (f: (p: (typeof all)[number]) => boolean) => all.filter(f).slice(0, 8).map(toCard);
+  const st = openState(s), c = { phone: s.phone, zalo: s.zalo_on ? s.zalo : "" }, ss = season(), by = (f: (p: (typeof all)[number]) => boolean) => all.filter(f).sort((a, b) => Number(!a.price) - Number(!b.price)).slice(0, 8).map(toCard);
   const camp = live.filter((x) => x.placements.includes("home")), heroCamp = live.filter((x) => x.placements.includes("hero") && x.banner);
   const slides = [...heroCamp.map((x) => ({ id: x.id, eyebrow: "Ưu đãi đến " + date(x.ends_at), title: x.name, body: x.tagline || x.benefit, cta_label: x.cta_label, cta_href: "/khuyen-mai/" + x.slug, image: x.banner, image_mobile: x.banner_mobile, theme: x.theme })), ...banners.filter((b) => b.slot === "hero").map(({ id, eyebrow, title, body, cta_label, cta_href, image, image_mobile, theme }) => ({ id, eyebrow, title, body, cta_label, cta_href, image, image_mobile, theme }))].slice(0, 5);
   const side = banners.filter((b) => b.slot === "side").slice(0, 2);
   const seas = by((p) => p.seasons.includes(ss)), popular = pop.flatMap((x) => { const p = all.find((y) => y.slug === x); return p ? [toCard(p)] : []; }).slice(0, 8);
+  // Gợi ý: mỗi ngành hàng một món, ưu tiên món đã có giá
+  const pickOne = all.filter((p) => p.featured).sort((a, b) => Number(!a.price) - Number(!b.price)).filter((p, i, l) => l.findIndex((x) => x.cat === p.cat) === i).slice(0, 8).map(toCard);
   const tabs = [
-    { id: "quan-tam", t: popular.length ? "Được quan tâm nhiều" : "Cửa hàng gợi ý", href: "/san-pham", items: popular.length ? popular : by((p) => p.featured), note: popular.length ? "Xếp theo lượt xem và hỏi giá trên website trong 30 ngày qua." : undefined },
+    { id: "quan-tam", t: popular.length ? "Được quan tâm nhiều" : "Cửa hàng gợi ý", href: "/san-pham", items: popular.length ? popular : pickOne, note: popular.length ? "Xếp theo lượt xem và hỏi giá trên website trong 30 ngày qua." : undefined },
     { id: "moi", t: "Hàng mới", href: "/san-pham?loc=moi", items: by((p) => p.is_new) }, { id: "uu-dai", t: "Đang ưu đãi", href: "/khuyen-mai", items: by((p) => !!p.offer) },
     { id: "gia-dinh", t: "Cho gia đình", href: "/san-pham?cho=gia-dinh", items: by((p) => p.audience.includes("gia-dinh") && !p.audience.includes("tho")) }, { id: "tho", t: "Cho thợ, công trình", href: "/san-pham?cho=tho", items: by((p) => p.audience.includes("tho") && !p.audience.includes("gia-dinh")) },
     { id: "mua", t: ss === "mua-kho" ? "Mùa khô" : "Mùa mưa", href: "/san-pham?mua=" + ss, items: seas },

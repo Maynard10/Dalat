@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Heart, Menu, Phone } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Heart, Menu, Phone, UserRound } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { Img } from "@/components/ui/img";
 import { Modal } from "@/components/ui/modal";
 import { useStore } from "@/lib/client";
+import { useMe } from "@/components/account/me";
 import { SearchBox } from "./search";
 
 export type NavCat = { slug: string; name: string; short: string; image: string; children: { name: string; q: string }[]; count: number };
@@ -27,7 +28,7 @@ export function Announce({ notes }: { notes: Note[] }) {
 }
 
 export function Header({ cats, phone, phoneText, hasPromo }: { cats: NavCat[]; phone: string; phoneText: string; hasPromo: boolean }) {
-  const path = usePathname(); const [mega, setMega] = useState(false), [drawer, setDrawer] = useState(false), [slim, setSlim] = useState(false);
+  const path = usePathname(), me = useMe(); const [mega, setMega] = useState(false), [drawer, setDrawer] = useState(false), [slim, setSlim] = useState(false);
   const quote = useStore((s) => s.quote.length), liked = useStore((s) => s.liked.length); const box = useRef<HTMLDivElement>(null);
   useEffect(() => { setMega(false); setDrawer(false); }, [path]);
   useEffect(() => { const f = () => setSlim((v) => (v ? scrollY > 60 : scrollY > 160)); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
@@ -41,6 +42,7 @@ export function Header({ cats, phone, phoneText, hasPromo }: { cats: NavCat[]; p
         <div className="order-last w-full lg:order-none lg:w-auto lg:flex-1 max-lg:pt-1.5"><SearchBox /></div>
         <a href={`tel:${phone}`} data-ev="click_call" data-label="dau-trang" className="hidden lg:flex items-center gap-3 min-h-11"><span className="grid place-items-center size-10 rounded-full bg-yellow-500 text-petrol-900"><Phone className="size-5" aria-hidden /></span><span className="leading-tight"><span className="block text-[.8rem] text-petrol-100">Gọi hỏi hàng</span><span className="block font-extrabold text-lg spec">{phoneText}</span></span></a>
         <a href={`tel:${phone}`} data-ev="click_call" data-label="dau-trang" aria-label={"Gọi " + phoneText} className="lg:hidden grid place-items-center size-11"><Phone className="size-5" aria-hidden /></a>
+        <Link href="/tai-khoan" className="relative hidden sm:grid place-items-center size-11" aria-label={me ? `Tài khoản của ${me.name}` : "Đăng nhập hoặc tạo tài khoản"}><UserRound className="size-6" aria-hidden />{me && <span aria-hidden className="absolute right-1.5 bottom-1.5 size-3 rounded-full bg-green-600 border-2 border-petrol-800" />}</Link>
         <Link href="/yeu-thich" className="relative hidden sm:grid place-items-center size-11" aria-label={`Sản phẩm quan tâm (${liked})`}><Heart className="size-6" aria-hidden />{badge(liked)}</Link>
         <Link href="/bao-gia" className="relative grid place-items-center size-11" aria-label={`Danh sách báo giá (${quote})`}><ClipboardList className="size-6" aria-hidden />{badge(quote)}</Link>
       </div>
@@ -55,6 +57,7 @@ export function Header({ cats, phone, phoneText, hasPromo }: { cats: NavCat[]; p
       {mega && <Mega cats={cats} />}
       <Modal side open={drawer} onClose={() => setDrawer(false)} title="Danh mục">
         <nav aria-label="Danh mục di động" className="text-ink pb-6">
+          <Link href="/tai-khoan" className="flex items-center gap-3 px-4 min-h-14 bg-petrol-50 border-b border-line text-petrol-700"><UserRound className="size-6" aria-hidden /><span className="leading-tight"><span className="block font-bold">{me ? me.name : "Đăng nhập, tạo tài khoản"}</span><span className="block text-sm text-muted">{me ? "Yêu cầu và danh sách của bạn" : "Không bắt buộc"}</span></span><ChevronRight className="size-4 ml-auto text-muted" aria-hidden /></Link>
           <ul>{cats.map((c) => <li key={c.slug}><Link href={`/danh-muc/${c.slug}`} className="flex items-center gap-3 px-4 min-h-14 border-b border-line"><Img src={c.image} alt="" sizes="44px" className="size-11 object-contain" /><span className="font-bold leading-tight">{c.name}</span><ChevronRight className="size-4 ml-auto text-muted" aria-hidden /></Link></li>)}</ul>
           <ul className="mt-3">{[...NAV, ["Hỏi giá, báo giá", "/bao-gia"], ["Gửi ảnh nhờ tìm hàng", "/gui-anh"], ["Trợ lý chọn hàng", "/tu-van"], ["Sản phẩm quan tâm", "/yeu-thich"], ["Liên hệ", "/lien-he"]].map(([t, h]) => <li key={h}><Link href={h} className="flex items-center px-4 min-h-12 font-semibold text-petrol-700">{t}</Link></li>)}</ul>
         </nav>
