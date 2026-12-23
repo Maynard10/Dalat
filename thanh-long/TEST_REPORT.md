@@ -48,10 +48,11 @@ Tìm "phi 27" rồi giữ đúng quy cách tới lúc gửi báo giá; dán danh
 - Icon báo giá rớt dòng ở 320px
 - Phòng mẫu hiện "Hỏi giá cả 0 món", ngành hàng trống lại mời bỏ lọc
 - Tải thừa 84 KB font mỗi trang
+- Website treo khi nối Supabase thật vì gửi dồn nhiều câu truy vấn trên một kết nối; database giả lập không lộ lỗi này
 
 ## Chưa kiểm thử
 
-- Supabase thật (cơ sở dữ liệu và lưu ảnh), Vercel. Kết nối PostgreSQL mới thử với máy chủ giả lập tại chỗ
+- Vercel, và hành trình đầy đủ (58 bước) trên Supabase thật. Ngày 24/12/2026 mới thử trên Supabase: chép dữ liệu, 6 trang chính, gửi yêu cầu kèm ảnh, báo cáo quản trị, xoá tệp
 - GA4, GTM, Google Ads, Meta, TikTok, Clarity với tài khoản thật
 - Safari trên iPhone, máy Android thật, trình đọc màn hình thật
 - Quét QR bằng camera thật, in tem trên máy in thật

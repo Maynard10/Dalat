@@ -11,8 +11,8 @@ export const isDemo = !process.env.DATABASE_URL;
 async function connect(): Promise<Driver> {
   if (!isDemo) {
     const { default: postgres } = await import("postgres");
-    // prepare:false để chạy được với connection pooler của Supabase
-    const sql = postgres(process.env.DATABASE_URL!, { max: Number(process.env.DATABASE_POOL_MAX) || 5, idle_timeout: 20, prepare: false });
+    // Transaction pooler của Supabase: không hỗ trợ prepare, và treo nếu dồn nhiều câu trên một kết nối (max_pipeline mặc định 100)
+    const sql = postgres(process.env.DATABASE_URL!, { max: Number(process.env.DATABASE_POOL_MAX) || 5, idle_timeout: 20, connect_timeout: 15, prepare: false, max_pipeline: 1 } as object);
     return {
       q: async (t, p = []) => (await sql.unsafe(t, p as never[])) as never,
       tx: (fn) => sql.begin((s) => fn(async (t, p = []) => (await s.unsafe(t, p as never[])) as never)) as never,

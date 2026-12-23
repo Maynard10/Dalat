@@ -17,4 +17,4 @@ const run = (s) => spawnSync("npm run -s " + s, { shell: true, stdio: "inherit",
 const s = postgres(url, { max: 1, prepare: false }); let has = 0; try { [{ n: has }] = await s`select count(*)::int n from products`; } catch {} await s.end({ timeout: 1 });
 if (has) console.log(`Trên Supabase đã có ${has} sản phẩm, không chép lại.`); else if (run("db:push")) process.exit(1);
 const bad = run("db:migrate"); set("DATABASE_URL", url); if (key && !bad) set("SUPABASE_SERVICE_ROLE_KEY", key); fs.writeFileSync(F, env);
-console.log(bad ? "\nDữ liệu đã lên, nhưng secret key chưa dùng được nên chưa lưu. Chạy lại lệnh này để nhập lại." : "\nXong. Website dùng Supabase từ lần mở trang tiếp theo."); process.exit(0);
+console.log(bad ? "\nDữ liệu đã lên, nhưng secret key chưa dùng được nên chưa lưu. Chạy lại lệnh này để nhập lại." : "\nXong. Tắt website đang chạy (Ctrl+C) rồi chạy lại npm run dev để chuyển sang Supabase."); process.exit(0);
