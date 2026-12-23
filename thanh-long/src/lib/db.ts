@@ -33,7 +33,7 @@ async function connect(): Promise<Driver> {
 }
 
 export async function migrate(d: Driver) {
-  await d.exec("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())");
+  await d.exec("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now()); alter table schema_migrations enable row level security");
   const dir = path.join(process.cwd(), "supabase/migrations");
   const done = new Set((await d.q<{ name: string }>("select name from schema_migrations")).map((r) => r.name));
   for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {

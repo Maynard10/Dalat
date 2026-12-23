@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "admin:reset": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/reset-password.mts",
     "test:serve": "bash scripts/serve-test.sh",
-    "env:init": "node scripts/env-init.mjs"
+    "env:init": "node scripts/env-init.mjs",
+    "db:push": "tsx --env-file-if-exists=.env.local scripts/push-data.mts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
