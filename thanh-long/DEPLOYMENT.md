@@ -5,7 +5,7 @@ Các bước dưới đây do chủ cửa hàng quyết định.
 ## Netlify miễn phí (đang chọn)
 
 1. Đổi mật khẩu database nếu từng lộ, chạy `npm run supabase` để lưu mật khẩu mới.
-2. Netlify → Add new project → Import from GitHub → chọn repo. Branch to deploy: `thanh-long-web`. Base directory: `thanh-long`. Lệnh build và thư mục xuất đã có trong `netlify.toml`.
+2. Netlify → Add new project → Import from GitHub → chọn repo. Branch to deploy: `thanh-long-web`. Base directory: `thanh-long`. Lệnh build và thư mục xuất đã có trong `netlify.toml` ở gốc repo.
 3. Chạy `npm run netlify:env`, dán vào ô nhập biến từ tệp .env. Không thêm `SHOW_DEMO_DATA`.
 4. Deploy. Địa chỉ web được lấy tự động; có tên miền riêng thì đặt làm Primary domain rồi deploy lại.
 

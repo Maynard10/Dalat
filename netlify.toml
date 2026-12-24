@@ -1,5 +1,7 @@
-# Netlify: Base directory = thanh-long, Production branch = thanh-long-web. Xem DEPLOYMENT.md
+# Netlify cho website Điện Nước Thành Long (thư mục thanh-long). Phải nằm ở gốc repo: để trong thanh-long thì Netlify không đọc được.
+# Nhánh deploy: thanh-long-web. Xem thanh-long/DEPLOYMENT.md
 [build]
+  base = "thanh-long"
   command = "npm run build"
   publish = ".next"
 
