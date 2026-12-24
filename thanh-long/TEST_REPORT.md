@@ -91,3 +91,7 @@ node e2e/lh.mjs /
 ## Trao đổi hai chiều với khách (24/12/2026)
 
 `node e2e/chat.mjs` chạy trọn luồng khách gửi, cửa hàng nhắn và báo giá, khách đồng ý, cửa hàng chốt: 36/36 trên CSDL nhúng và 36/36 trên Postgres thử, cả hai chạy trên localhost. Có kiểm tra khách không mở được tệp của khách khác, báo giá cũ không đồng ý được, bấm nhiều lần chỉ ghi một câu trả lời, số liệu truy cập không chứa link riêng. Chưa thử trên điện thoại thật và chưa thử gửi SMS, Zalo thật.
+
+## Nối gợi ý sang hàng thật (24/12/2026)
+
+`src/data/matches.ts` nối 33 tên gọi chung sang 82 món có hãng và giá; trợ lý, phối cảnh, bài viết, công cụ, phụ kiện đều dùng bảng này. Thử với dữ liệu giống web sau khi ẩn 33 món mẫu (105 món): 6 phòng, 10 lượt trợ lý, 6 bài viết, 5 công cụ không có mục trống hay đường dẫn hỏng. Unit 43/43, hành trình 58/58 và 59/59, trò chuyện 36/36, tài khoản 33/33, quét 37 trang × 390/1440: 0 vấn đề. Sau lượt quét chỉ đổi thêm một điểm ở phòng Công trình (ống phi 27 → phi 90), đã thử lại riêng phần phối cảnh. Chưa thử trên điện thoại thật.

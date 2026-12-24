@@ -10,7 +10,7 @@ export const leadByToken = async (t: string) => (tokenOk(t) ? (await q<{ id: str
 export async function customerThread(id: string): Promise<Thread> {
   const [[l], items, m] = await Promise.all([
     q<Omit<Thread, "items" | "messages">>(`select l.code,l.kind,l.status,l.note,l.created_at,l.pickup_at,${FILES("a.lead_id=l.id and a.message_id is null")} files from leads l where l.id=$1`, [id]),
-    q<Thread["items"][0]>("select i.name,i.spec,i.qty::float8 qty,i.unit,i.note,p.slug from lead_items i left join products p on p.id=i.product_id where lead_id=$1 order by i.sort", [id]), messages(id)]);
+    q<Thread["items"][0]>("select i.name,i.spec,i.qty::float8 qty,i.unit,i.note,case when p.visible then p.slug end slug from lead_items i left join products p on p.id=i.product_id where lead_id=$1 order by i.sort", [id]), messages(id)]);
   return { ...l, created_at: new Date(l.created_at).toISOString(), pickup_at: l.pickup_at && new Date(l.pickup_at).toISOString(), items, messages: m.map((x) => ({ ...x, user_name: "" })) };
 }
 export const markSeen = (id: string) => q("update leads set customer_seen_at=now(),customer_unread=0 where id=$1 and (customer_unread>0 or customer_seen_at is null or customer_seen_at<now()-interval '1 minute')", [id]);

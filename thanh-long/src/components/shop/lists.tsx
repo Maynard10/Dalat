@@ -5,9 +5,10 @@ import { useStore } from "@/lib/client";
 import type { Card } from "@/lib/types";
 import { Grid, GridSkeleton, ProductCard, type Contact } from "./card";
 
-export function useCards(slugs: string[]) {
-  const [d, set] = useState<Card[] | null>(null), k = slugs.join(",");
-  useEffect(() => { if (!k) { set([]); return; } let on = true; fetch("/api/the?s=" + encodeURIComponent(k)).then((r) => r.json()).then((j) => on && set(j)).catch(() => on && set([])); return () => { on = false; }; }, [k]);
+/** not có giá trị: slugs là tên gọi chung, máy chủ đổi sang hàng đang bán và bỏ các món trong not. */
+export function useCards(slugs: string[], not?: string[]) {
+  const [d, set] = useState<Card[] | null>(null), k = slugs.join(","), g = not && "&g=1&bo=" + encodeURIComponent(not.join(","));
+  useEffect(() => { if (!k) { set([]); return; } let on = true; fetch("/api/the?s=" + encodeURIComponent(k) + (g ?? "")).then((r) => r.json()).then((j) => on && set(j)).catch(() => on && set([])); return () => { on = false; }; }, [k, g]);
   return d;
 }
 export function Recent({ c, skip }: { c: Contact; skip?: string }) {

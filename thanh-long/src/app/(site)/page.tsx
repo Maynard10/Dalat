@@ -12,6 +12,7 @@ import { Recent } from "@/components/shop/lists";
 import { StoreMap } from "@/components/site/map";
 import { Img } from "@/components/ui/img";
 import { rooms } from "@/data/rooms";
+import { placeRooms } from "@/data/matches";
 import { getArticles, getBanners, getCategories, getProducts, liveCampaigns, popularSlugs, shop, toCard } from "@/lib/catalog";
 import { mapsUrl, openState, phoneFmt, placeUrl, season } from "@/lib/config";
 import { date } from "@/lib/format";
@@ -35,9 +36,8 @@ export default async function Home() {
     { id: "gia-dinh", t: "Cho gia đình", href: "/san-pham?cho=gia-dinh", items: by((p) => p.audience.includes("gia-dinh") && !p.audience.includes("tho")) }, { id: "tho", t: "Cho thợ, công trình", href: "/san-pham?cho=tho", items: by((p) => p.audience.includes("tho") && !p.audience.includes("gia-dinh")) },
     { id: "mua", t: ss === "mua-kho" ? "Mùa khô" : "Mùa mưa", href: "/san-pham?mua=" + ss, items: seas },
   ].filter((t) => t.items.length);
-  const cards = Object.fromEntries(rooms.flatMap((r) => r.hot).flatMap((h) => { const p = all.find((x) => x.slug === h.slug); return p ? [[h.slug, toCard(p)]] : []; }));
+  const { rooms: rs, items } = placeRooms(rooms, all), cards = Object.fromEntries(items.map((p) => [p.slug, toCard(p)]));
   const f = camp[0];
-  const rs = rooms.filter((r) => r.hot.some((h) => cards[h.slug]));
   return (<>
     <Ld data={storeLd(s)} />
     <Hero slides={slides} />
