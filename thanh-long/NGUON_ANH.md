@@ -41,3 +41,19 @@ Cắt lại: `node scripts/banner-photos.mjs <thư mục ảnh gốc>`. Các ả
 | `anh-cuon-ong-treo` | Cuộn ống tưới treo tường | Erik Mclean | Unsplash License | https://unsplash.com/photos/FbQ9qqvEJAI |
 | `anh-cuon-ong` | Cuộn ống tưới có chân | Seiya Maeda | Unsplash License | https://unsplash.com/photos/bSf1RPzq-qY |
 | `anh-mo-let` | Mỏ lết | Raysonho | CC0 | https://commons.wikimedia.org/wiki/File:AdjustableWrenchWhiteBackground.jpg |
+| `anh-co-nhua` | Ống và co nhựa | Bùi Hoàng Long | Pexels License | https://www.pexels.com/photo/12142829/ |
+| `anh-te-nhua` | Tê và phụ kiện ống nhựa | Tomasz Zugaj | CC0 | https://commons.wikimedia.org/wiki/File:Kszta%C5%82tki_hydrauliczne.jpg |
+| `anh-den-pha` | Đèn pha LED gắn tường | Sunny Li | Pexels License | https://www.pexels.com/photo/36065331/ |
+| `anh-bong-tru` | Bóng LED trụ | Nothing Ahead | Pexels License | https://www.pexels.com/photo/33688151/ |
+| `anh-voi-xit` | Vòi xịt vệ sinh | SeppVei | Public domain | https://commons.wikimedia.org/wiki/File:Bidee_shower.jpg |
+| `anh-thoat-san` | Phễu thoát sàn | Ksenia Chernaya | Pexels License | https://www.pexels.com/photo/5768318/ |
+| `anh-xi-phong` | Lắp ống thoát dưới chậu | Timur Shakerzianov | Unsplash License | https://unsplash.com/photos/wzIjLL4KB-4 |
+| `anh-may-bom` | Máy bơm nước chạy điện | Bijay Chaurasia | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Abandoned_electric_water_pump-IMG_1056.jpg |
+| `anh-may-khoan` | Máy khoan pin | Anete Lusina | Pexels License | https://www.pexels.com/photo/4792477/ |
+| `anh-may-khoan-xanh` | Máy khoan pin | Christina & Peter | Pexels License | https://www.pexels.com/photo/30413428/ |
+| `anh-khoa-dong` | Ổ khóa treo thân đồng | Nathan Thomas | Pexels License | https://www.pexels.com/photo/36740854/ |
+| `anh-thuoc-vang` | Thước cuộn | Shadow Photography | Pexels License | https://www.pexels.com/photo/39901273/ |
+| `anh-kim-tuot` | Kìm tuốt dây | Antoni Shkraba | Pexels License | https://www.pexels.com/photo/5853935/ |
+| `anh-but-thu` | Bút thử điện kiểu tua vít | August Geyler | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Screwdriver_test_light.jpg |
+
+Ảnh CC BY-SA bắt buộc ghi tên tác giả và giấy phép: website đã ghi ở trang `/nguon-anh` (link cuối trang), đừng xóa trang này khi còn dùng ảnh.
