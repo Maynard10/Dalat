@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "netlify:env": "node scripts/netlify-env.mjs",
     "db:migrate": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/migrate.mts",
     "test:unit": "tsx --conditions=react-server e2e/unit.mts",
     "test:e2e": "node e2e/journey.mjs",

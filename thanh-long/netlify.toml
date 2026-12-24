@@ -1,0 +1,9 @@
+# Netlify: Base directory = thanh-long, Production branch = thanh-long-web. Xem DEPLOYMENT.md
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # Địa chỉ dự án Supabase không phải bí mật, có nhắc trong tài liệu nên không để bộ quét chặn build
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,DATABASE_POOL_MAX"

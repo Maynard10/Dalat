@@ -10,6 +10,8 @@ const security = [
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Netlify tự cấp địa chỉ web trong biến URL lúc build
+  env: { NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || (process.env.NETLIFY ? process.env.URL : "") || "" },
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite", "sharp", "postgres"],
   outputFileTracingIncludes: { "/**": ["./supabase/migrations/**", "./assets/fonts/**"] },

@@ -2,13 +2,14 @@ import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { serverless } from "./db";
 
 /** Lưu tệp: Supabase Storage khi có cấu hình, ngược lại là thư mục .data/uploads trên máy. */
 const SB = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 // Khoá mới (sb_secret_…) đọc ở apikey, khoá cũ (JWT) đọc ở Authorization
 const AUTH = { apikey: KEY ?? "", Authorization: `Bearer ${KEY}` };
 const DIR = path.join(process.cwd(), ".data/uploads");
-export const storageReady = !!(SB && KEY) || !process.env.VERCEL;
+export const storageReady = !!(SB && KEY) || !serverless;
 
 async function put(bucket: "public" | "private", name: string, body: Buffer, mime: string) {
   if (SB && KEY) {

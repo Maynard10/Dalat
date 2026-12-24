@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Paperclip, Send } from "lucide-react";
 import { useMe } from "@/components/account/me";
 import { attribution, track } from "@/lib/client";
 import { phoneOk } from "@/lib/format";
+import { MAX_SEND, shrink } from "@/lib/shrink";
 import type { QuoteItem } from "@/lib/types";
 
 type P = { kind: "quote" | "advice" | "photo" | "sourcing" | "contact"; items?: Omit<QuoteItem, "key">[]; note?: string; noteLabel?: string; notePlaceholder?: string; cta?: string; file?: "image" | "any"; fileRequired?: boolean; full?: boolean; item?: string; onDone?: () => void };
@@ -22,6 +23,8 @@ export function LeadForm({ kind, items = [], note = "", noteLabel = "Ghi chú", 
     d.set("kind", kind); d.set("items", JSON.stringify(items)); d.set("elapsed", String(Date.now() - t0.current)); for (const [k, v] of Object.entries(attribution())) d.set(k, v);
     setSt("busy");
     try {
+      const up = await Promise.all(d.getAll("files").filter((x): x is File => x instanceof File && x.size > 0).slice(0, 4).map((x) => shrink(x))); d.delete("files"); up.forEach((x) => d.append("files", x));
+      if (up.reduce((n, x) => n + x.size, 0) > MAX_SEND) { setErr({ files: "Tệp đính kèm quá lớn (tổng tối đa 4 MB). Bớt tệp hoặc gửi qua Zalo giúp mình." }); setSt("idle"); return; }
       const r = await fetch("/api/yeu-cau", { method: "POST", body: d }), j = await r.json();
       if (!r.ok) { setErr(j.fields ?? { form: j.error ?? "Chưa gửi được, thử lại giúp mình" }); setSt("idle"); return; }
       setCode(j.code); setSt("done"); if (kind === "quote") track("submit_quote", { label: String(items.length) }); track("generate_lead", { label: kind, item }); try { sessionStorage.setItem("tl:phone", String(d.get("phone"))); } catch {} onDone?.();
@@ -34,7 +37,7 @@ export function LeadForm({ kind, items = [], note = "", noteLabel = "Ghi chú", 
   const F = (n: string) => ({ "aria-invalid": !!err[n], "aria-describedby": err[n] ? `${kind}-${n}-e` : undefined }), E = (n: string) => err[n] && <p id={`${kind}-${n}-e`} className="text-red-600 font-semibold text-[.9rem] mt-1">{err[n]}</p>;
   return (
     <form ref={f} onSubmit={submit} noValidate className="grid gap-4">
-      {file && <div><label className="flex flex-col items-center justify-center gap-1 border-2 border-dashed border-petrol-200 hover:border-petrol-500 bg-petrol-50 rounded-md p-5 text-center focus-within:border-petrol-700"><Paperclip className="size-6 text-petrol-700" aria-hidden /><span className="font-bold text-petrol-700">{file === "image" ? "Chụp hoặc chọn ảnh món cần tìm" : "Đính kèm ảnh hoặc danh sách vật tư"}</span><span className="text-sm text-muted">{files.length ? files.join(", ") : file === "image" ? "Tối đa 4 ảnh, mỗi ảnh 8 MB" : "Ảnh, PDF, Excel, CSV. Tối đa 4 tệp, 8 MB mỗi tệp"}</span>
+      {file && <div><label className="flex flex-col items-center justify-center gap-1 border-2 border-dashed border-petrol-200 hover:border-petrol-500 bg-petrol-50 rounded-md p-5 text-center focus-within:border-petrol-700"><Paperclip className="size-6 text-petrol-700" aria-hidden /><span className="font-bold text-petrol-700">{file === "image" ? "Chụp hoặc chọn ảnh món cần tìm" : "Đính kèm ảnh hoặc danh sách vật tư"}</span><span className="text-sm text-muted">{files.length ? files.join(", ") : file === "image" ? "Tối đa 4 ảnh, ảnh lớn được tự thu nhỏ" : "Ảnh, PDF, Excel, CSV. Tối đa 4 tệp, tổng 4 MB"}</span>
         <input type="file" name="files" multiple accept={file === "image" ? "image/*" : "image/*,.pdf,.csv,.xlsx"} className="sr-only" onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 4).map((x) => x.name))} {...F("files")} /></label>{E("files")}</div>}
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label className="lbl" htmlFor={kind + "-name"}>Tên của bạn</label><input id={kind + "-name"} name="name" autoComplete="name" className="field" maxLength={80} defaultValue={me?.name} {...F("name")} />{E("name")}</div>

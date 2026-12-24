@@ -1,6 +1,17 @@
 # Đưa lên mạng
 
-Chưa có gì được triển khai và chưa đăng ký dịch vụ nào. Các bước dưới đây do chủ cửa hàng quyết định.
+Các bước dưới đây do chủ cửa hàng quyết định.
+
+## Netlify miễn phí (đang chọn)
+
+1. Đổi mật khẩu database nếu từng lộ, chạy `npm run supabase` để lưu mật khẩu mới.
+2. Netlify → Add new project → Import from GitHub → chọn repo. Branch to deploy: `thanh-long-web`. Base directory: `thanh-long`. Lệnh build và thư mục xuất đã có trong `netlify.toml`.
+3. Chạy `npm run netlify:env`, dán vào ô nhập biến từ tệp .env. Không thêm `SHOW_DEMO_DATA`.
+4. Deploy. Địa chỉ web được lấy tự động; có tên miền riêng thì đặt làm Primary domain rồi deploy lại.
+
+Cập nhật web: `git push origin main:thanh-long-web`. Nhánh `main` không tự deploy, vì mỗi lần deploy thành công tốn 15 credit.
+
+Giới hạn gói miễn phí (đọc tài liệu Netlify ngày 24/12/2026): 300 credit/tháng; deploy 15 credit/lần, băng thông 20 credit/GB, 10.000 lượt gọi 2 credit, tính toán 10 credit/GB-giờ. Hết credit thì web tạm dừng đến kỳ sau. Máy chủ đặt ở Ohio (Mỹ), chọn Singapore phải lên gói Pro. Mỗi lần gửi tệp tối đa khoảng 4,5 MB nên ảnh được thu nhỏ trên điện thoại khách trước khi gửi.
 
 ## Vercel và Supabase
 

@@ -5,6 +5,9 @@ import path from "node:path";
 export type Query = <T = Record<string, unknown>>(text: string, params?: unknown[]) => Promise<T[]>;
 type Driver = { q: Query; tx: <T>(fn: (q: Query) => Promise<T>) => Promise<T>; exec: (sql: string) => Promise<void> };
 
+/** Vercel, Netlify: ổ đĩa chỉ đọc, không lưu tệp tại chỗ được. */
+export const serverless = !!(process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
 /** true khi chưa cấu hình DATABASE_URL: dùng PostgreSQL nhúng (PGlite) và dữ liệu mẫu. */
 export const isDemo = !process.env.DATABASE_URL;
 
@@ -20,7 +23,7 @@ async function connect(): Promise<Driver> {
     };
   }
   const { PGlite } = await import("@electric-sql/pglite");
-  const dir = process.env.VERCEL ? "memory://" : path.join(/*turbopackIgnore: true*/ process.cwd(), process.env.DEMO_DB_DIR || ".data/pg");
+  const dir = serverless ? "memory://" : path.join(/*turbopackIgnore: true*/ process.cwd(), process.env.DEMO_DB_DIR || ".data/pg");
   if (!dir.startsWith("memory")) fs.mkdirSync(path.dirname(dir), { recursive: true });
   const pg = await PGlite.create(dir);
   const driver: Driver = {
