@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite", "sharp", "postgres"],
   outputFileTracingIncludes: { "/**": ["./supabase/migrations/**", "./assets/fonts/**"] },
+  // Máy chủ chỉ đọc ảnh WebP để vẽ poster, ảnh AVIF do CDN trả: bỏ ra cho gói nhẹ
+  outputFileTracingExcludes: { "/**": ["./public/**/*.avif", "./public/img/**/*-320.webp"] },
   experimental: { serverActions: { bodySizeLimit: "12mb" }, inlineCss: true },
   turbopack: {
     root: __dirname,

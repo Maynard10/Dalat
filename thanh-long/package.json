@@ -38,6 +38,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite-socket": "^0.3.5",
+    "@netlify/plugin-nextjs": "^5.16.13",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/qrcode": "^1.5.6",

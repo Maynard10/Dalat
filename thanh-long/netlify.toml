@@ -7,3 +7,7 @@
   NODE_VERSION = "24"
   # Địa chỉ dự án Supabase không phải bí mật, có nhắc trong tài liệu nên không để bộ quét chặn build
   SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,DATABASE_POOL_MAX"
+
+# Khai báo rõ bộ chuyển Next.js: thiếu nó thì build vẫn báo xong nhưng mọi trang trả 404
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
