@@ -53,4 +53,4 @@ e2e, scripts         kiểm thử, tiện ích
 - Next.js 16, React 19, TypeScript, Tailwind 4, PostgreSQL. Khi thử dùng PGlite, khi chạy thật dùng Supabase, cùng một bộ câu lệnh SQL.
 - Không dùng shadcn/ui và Motion như gợi ý ban đầu: hộp thoại dùng `<dialog>` có sẵn, chuyển động dùng CSS. Trang nhẹ hơn, ít thứ phải nâng cấp.
 - Đăng nhập tự viết (scrypt, phiên lưu dạng băm) thay cho Supabase Auth để chế độ thử chạy được không cần mạng và không phụ thuộc nhà cung cấp.
-- Mọi ảnh sản phẩm và phối cảnh là ảnh 3D tự dựng, có nhãn minh họa. Không có ảnh AI giả làm ảnh cửa hàng.
+- Ảnh sản phẩm là ảnh chụp giấy phép mở (`src/data/photos.json`) hoặc ảnh 3D tự dựng, phối cảnh phòng là ảnh 3D. Tất cả có nhãn minh họa. Không có ảnh AI giả làm ảnh cửa hàng.

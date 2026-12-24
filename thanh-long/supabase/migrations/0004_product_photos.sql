@@ -1,0 +1,21 @@
+-- Thay ảnh dựng 3D bằng ảnh chụp cho sản phẩm mẫu TL-. Chỉ đổi chỗ còn dùng đúng ảnh mặc định, không đụng ảnh cửa hàng tự chọn.
+update products set images='["/img/sp/anh-bong-led"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/bong-led';
+update products set images='["/img/sp/anh-den-am-tran"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/den-am-tran';
+update products set images='["/img/sp/anh-day-dien"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/day-dien';
+update products set images='["/img/sp/anh-cong-tac"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/cong-tac';
+update products set images='["/img/sp/anh-o-cam"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/o-cam-keo-dai';
+update products set images='["/img/sp/anh-cb"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/cb-tep';
+update products set images='["/img/sp/anh-cb-chong-giat"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/cb-chong-giat';
+update products set images='["/img/sp/anh-ong-nhua"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/ong-upvc';
+update products set images='["/img/sp/anh-voi-lavabo"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/voi-lavabo';
+update products set images='["/img/sp/anh-voi-bep"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/voi-bep';
+update products set images='["/img/sp/anh-sen-cay"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/sen-cay';
+update products set images='["/img/sp/anh-chau-lavabo"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/chau-lavabo';
+update products set images='["/img/sp/anh-bon-cau"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/bon-cau';
+update products set images='["/img/sp/anh-kim-cat"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/kim';
+update products set images='["/img/sp/anh-tua-vit"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/tua-vit';
+update products set images='["/img/sp/anh-mo-let"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/mo-let';
+update products set images='["/img/sp/anh-thang"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/thang-nhom';
+update products set images='["/img/sp/anh-lon-son"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/son-nuoc';
+update products set images='["/img/sp/anh-voi-xit-tuoi"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/voi-xit-vuon';
+update products set images='["/img/sp/anh-cuon-ong"]'::jsonb, updated_at=now() where sku like 'TL-%' and images->>0='/img/sp/ong-tuoi';

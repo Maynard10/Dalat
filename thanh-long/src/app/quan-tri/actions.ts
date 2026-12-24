@@ -1,12 +1,12 @@
 "use server";
 import { redirect } from "next/navigation"; import { revalidatePath } from "next/cache"; import { z } from "zod";
 import { q, tx } from "@/lib/db"; import { bust } from "@/lib/cache"; import { createSession, endSession, hashPassword, requireUser, verifyPassword } from "@/lib/auth"; import { code, limited } from "@/lib/guard"; import { fromLocalInput, slugify, cleanPhone, phoneOk } from "@/lib/format"; import { saveImage, storageReady } from "@/lib/storage"; import { redeem } from "@/lib/vouchers"; import { saveSettings } from "@/lib/config"; import type { Faq, Spec } from "@/lib/types";
-import { importRows } from "@/lib/import";
+import { importRows, okImg } from "@/lib/import";
 
 export type R = { ok?: string; err?: string } | null;
 const done = (ok: string): R => { bust(); revalidatePath("/", "layout"); return { ok }; };
 const s = (f: FormData, k: string, n = 300) => String(f.get(k) ?? "").trim().slice(0, n), on = (f: FormData, k: string) => f.get(k) === "on", int = (f: FormData, k: string) => { const v = s(f, k).replace(/[^\d]/g, ""); return v ? Math.min(2e9, parseInt(v)) : null; }, lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
-const okImg = (u: string) => (/^\/(tep|img)\/[\w/.-]+$/.test(u) && !u.includes("..") ? u : ""), okHref = (u: string) => (/^(\/(?!\/)|https:\/\/|tel:)/.test(u) ? u : ""), okHttps = (u: string) => (/^https:\/\//.test(u) ? u : ""), uuid = z.string().uuid();
+const okHref = (u: string) => (/^(\/(?!\/)|https:\/\/|tel:)/.test(u) ? u : ""), okHttps = (u: string) => (/^https:\/\//.test(u) ? u : ""), uuid = z.string().uuid();
 const fail = (e: unknown): R => { const m = e instanceof Error ? e.message : ""; if (/duplicate key|unique/i.test(m)) return { err: "Mã hàng, đường dẫn hoặc email này đã được dùng. Đổi giá trị khác." }; if (/check constraint/i.test(m)) return { err: "Có giá trị không hợp lệ (ví dụ ngày kết thúc trước ngày bắt đầu)." }; console.error("admin", e); return { err: /[À-ỹ]/.test(m) ? m : "Chưa lưu được, thử lại." }; };
 
 /* ---- Tài khoản ---- */

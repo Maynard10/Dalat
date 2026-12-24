@@ -1,6 +1,10 @@
 import type { Query } from "@/lib/db";
 import { articles } from "./articles";
 import { slugify } from "@/lib/format";
+import photos from "./photos.json";
+
+/** Ảnh dựng 3D → ảnh chụp thay thế (trường `replaces` trong photos.json). */
+const PHOTO: Record<string, string> = Object.fromEntries(Object.entries(photos).flatMap(([k, p]) => ("replaces" in p ? [[p.replaces, k]] : [])));
 
 /**
  * Dữ liệu khởi tạo. Sản phẩm ở đây là MẪU (is_demo = true): tên hàng phổ thông, không thương hiệu, không giá.
@@ -94,7 +98,7 @@ export async function seed(q: Query) {
       `insert into products(sku,slug,name,category_id,summary,description,guide,uses,specs,variant_label,variants,unit,images,audience,seasons,keywords,faq,accessories,featured,is_new,is_demo,safety,sort)
        values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,true,$21,$22)`,
       ["TL-" + String(101 + i), p.s, p.n, ids[p.c], p.sum, p.d, p.g ?? "", p.uses, p.specs.map(([k, v]) => ({ k, v })), p.vl ?? "Quy cách", p.v ?? [], p.u ?? "cái",
-        ["/img/sp/" + p.img, "/img/sp/" + p.img + ".alt"], (p.a ?? "gia-dinh").split(","), p.se ? [p.se.slice(1, -1)] : [], p.k ?? "", (p.faq ?? []).map(([q, a]) => ({ q, a })), p.acc ?? [], !!p.f, !!p.nw, !!p.safe, (i + 1) * 10],
+        PHOTO[p.img] ? ["/img/sp/" + PHOTO[p.img]] : ["/img/sp/" + p.img, "/img/sp/" + p.img + ".alt"], (p.a ?? "gia-dinh").split(","), p.se ? [p.se.slice(1, -1)] : [], p.k ?? "", (p.faq ?? []).map(([q, a]) => ({ q, a })), p.acc ?? [], !!p.f, !!p.nw, !!p.safe, (i + 1) * 10],
     );
   }
   const banners = [
