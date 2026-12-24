@@ -19,6 +19,8 @@
 
 ## Ảnh cần chụp (điện thoại là đủ, chụp ngang, ban ngày)
 
+Banner đang dùng ảnh chụp minh họa từ Unsplash (nguồn trong `NGUON_ANH.md`), không phải ảnh cửa hàng. Có ảnh thật thì thay trong Quản trị → Banner.
+
 - [ ] 3 ảnh mặt tiền: chính diện, từ hai đầu đường
 - [ ] 5 ảnh kệ hàng theo nhóm
 - [ ] 2 ảnh quầy, có người bán nếu họ đồng ý

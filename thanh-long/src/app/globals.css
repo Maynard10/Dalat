@@ -116,3 +116,6 @@
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media print { .no-print { display: none !important; } body { background: #fff; } }
+
+/* Ảnh chụp làm banner: nằm bên phải, tan dần vào màu nền để chữ bên trái luôn dễ đọc */
+@media (min-width: 48rem) { .photo-fade { width: 76%; margin-left: auto; mask-image: linear-gradient(to right, transparent 8%, #000 58%); } }

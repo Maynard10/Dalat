@@ -100,16 +100,16 @@ export async function seed(q: Query) {
   const banners = [
     ["announcement", "", "Mở cửa 07:00 – 21:00 mỗi ngày tại 498A Nguyễn Viết Xuân, Hội Phú", "", "Chỉ đường", "/cua-hang#ban-do", "", "", "petrol", 10],
     ["announcement", "", "Không nhớ tên món cần mua? Chụp ảnh gửi cửa hàng xem giúp", "", "Gửi ảnh", "/gui-anh", "", "", "petrol", 20],
-    ["hero", "", "Hỏng gì,\nghé Long.", "Điện Nước Thành Long ở Hội Phú, Gia Lai: bóng đèn, vòi nước, ống, sơn, đồ nghề. Hỏi giá trước, ghé lấy sau.", "Khám phá sản phẩm", "/san-pham", "/img/canh/hero-chinh", "/img/canh/hero-chinh-m", "petrol", 10],
-    ["hero", "Mùa khô Gia Lai", "Nước về\ntận gốc cây.", "Máy bơm, ống mềm, béc xoay cho vườn nhà và rẫy nhỏ.", "Xem đồ tưới", "/danh-muc/thiet-bi-tuoi", "/img/canh/bn-mua-kho", "/img/canh/bn-mua-kho-m", "earth", 20],
-    ["hero", "Sơn lại căn phòng", "Đủ sơn,\nkhông thừa.", "Nhập kích thước phòng, biết cần mấy lít rồi mới mua.", "Tính lượng sơn", "/cong-cu/luong-son", "/img/canh/bn-son", "/img/canh/bn-son-m", "ivory", 30],
-    ["side", "Đèn chiếu sáng", "Thay bóng,\nsáng cả nhà", "", "Xem đèn LED", "/danh-muc/den-chieu-sang", "/img/canh/hero-den", "", "petrol", 10],
-    ["side", "Thợ & nhà thầu", "Dán danh sách,\nnhận báo giá", "", "Lập báo giá", "/bao-gia", "/img/canh/hero-tho", "", "yellow", 20],
+    ["hero", "", "Hỏng gì,\nghé Long.", "Điện Nước Thành Long ở Hội Phú, Gia Lai: bóng đèn, vòi nước, ống, sơn, đồ nghề. Hỏi giá trước, ghé lấy sau.", "Khám phá sản phẩm", "/san-pham", "/img/canh/anh-dung-cu", "/img/canh/anh-dung-cu-m", "petrol", 10],
+    ["hero", "Mùa khô Gia Lai", "Nước về\ntận gốc cây.", "Máy bơm, ống mềm, béc xoay cho vườn nhà và rẫy nhỏ.", "Xem đồ tưới", "/danh-muc/thiet-bi-tuoi", "/img/canh/anh-tuoi", "/img/canh/anh-tuoi-m", "earth", 20],
+    ["hero", "Sơn lại căn phòng", "Đủ sơn,\nkhông thừa.", "Nhập kích thước phòng, biết cần mấy lít rồi mới mua.", "Tính lượng sơn", "/cong-cu/luong-son", "/img/canh/anh-son", "/img/canh/anh-son-m", "ivory", 30],
+    ["side", "Đèn chiếu sáng", "Thay bóng,\nsáng cả nhà", "", "Xem đèn LED", "/danh-muc/den-chieu-sang", "/img/canh/anh-den", "", "petrol", 10],
+    ["side", "Thợ & nhà thầu", "Dán danh sách,\nnhận báo giá", "", "Lập báo giá", "/bao-gia", "/img/canh/anh-vit", "", "yellow", 20],
   ];
   for (const b of banners) await q("insert into banners(slot,eyebrow,title,body,cta_label,cta_href,image,image_mobile,theme,sort) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)", b);
   await q(
     `insert into campaigns(slug,name,tagline,intro,kind,benefit,terms,banner,banner_mobile,theme,starts_at,ends_at,state,voucher_enabled,voucher_limit,tracking_code,is_demo)
-     values('uu-dai-phong-tam','[MẪU] Ưu đãi phòng tắm','Sửa nội dung này trước khi đăng','Đây là chiến dịch mẫu ở trạng thái Nháp, khách không nhìn thấy. Hãy sửa lại theo chương trình thật.','other','Điền ưu đãi thật vào đây','Điền thể lệ thật: áp dụng cho ai, sản phẩm nào, thời gian nào.','/img/canh/bn-phong-tam','/img/canh/bn-phong-tam-m','ivory',now(),now()+interval '30 days','draft',true,50,'PHONGTAM',true)`,
+     values('uu-dai-phong-tam','[MẪU] Ưu đãi phòng tắm','Sửa nội dung này trước khi đăng','Đây là chiến dịch mẫu ở trạng thái Nháp, khách không nhìn thấy. Hãy sửa lại theo chương trình thật.','other','Điền ưu đãi thật vào đây','Điền thể lệ thật: áp dụng cho ai, sản phẩm nào, thời gian nào.','/img/canh/anh-voi','/img/canh/anh-voi-m','ivory',now(),now()+interval '30 days','draft',true,50,'PHONGTAM',true)`,
   );
   for (const a of articles) await q("insert into articles(slug,title,excerpt,body,cover,topic,products,minutes,published) values($1,$2,$3,$4,$5,$6,$7,$8,true)", [slugify(a.title).slice(0, 70).replace(/-$/, ""), a.title, a.excerpt, a.body.trim(), a.cover, a.topic, a.products, a.minutes]);
 }

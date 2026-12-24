@@ -20,7 +20,7 @@ export function Footer({ s, cats }: { s: Settings; cats: Category[] }) {
         <nav aria-label="Hỗ trợ" className={col}><p className="font-bold mb-2">Cần giúp chọn hàng?</p>{[["Hỏi giá, báo giá", "/bao-gia"], ["Theo dõi báo giá", "/bao-gia/tra-cuu"], ["Gửi ảnh nhờ tìm hàng", "/gui-anh"], ["Trợ lý chọn hàng", "/tu-van"], ["Đo phi ống trên màn hình", "/cong-cu/do-phi-ong"], ["Công cụ tính", "/cong-cu"], ["Góc tư vấn", "/goc-tu-van"]].map(([t, h]) => <Link key={h} href={h} className={a}>{t}</Link>)}</nav>
         <nav aria-label="Cửa hàng" className={col}><p className="font-bold mb-2">Cửa hàng</p>{[["Ghé cửa hàng", "/cua-hang"], ["Liên hệ", "/lien-he"], ["Ưu đãi", "/khuyen-mai"], ["Tài khoản", "/tai-khoan"], ["Voucher của tôi", "/voucher"], ["Mua hàng, đổi trả, bảo hành", "/chinh-sach"], ["Bảo vệ dữ liệu cá nhân", "/bao-mat"]].map(([t, h]) => <Link key={h} href={h} className={a}>{t}</Link>)}</nav>
       </div>
-      <div className="border-t border-white/15"><p className="wrap py-5 text-[.875rem] text-petrol-200 max-md:pb-24">Ảnh sản phẩm trên website là ảnh minh họa dựng 3D. Mẫu mã, giá và tình trạng hàng được cửa hàng xác nhận khi bạn hỏi giá.</p></div>
+      <div className="border-t border-white/15"><p className="wrap py-5 text-[.875rem] text-petrol-200 max-md:pb-24">Ảnh sản phẩm là ảnh minh họa dựng 3D, ảnh banner là ảnh chụp minh họa từ Unsplash, không phải ảnh cửa hàng. Mẫu mã, giá và tình trạng hàng được cửa hàng xác nhận khi bạn hỏi giá.</p></div>
     </footer>
   );
 }

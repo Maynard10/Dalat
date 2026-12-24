@@ -42,7 +42,7 @@ Di động mô phỏng 4G chậm, CPU chậm 4 lần. Ba dòng đầu là trung 
 | 36 trang × 320, 390, 768, 1024, 1440, kèm axe | 0 vấn đề |
 | Website khi chưa xác nhận sản phẩm nào, 32 trang × 390, 1440 | 0 vấn đề, 86 món thị trường không lộ ra |
 
-Lần quét đầu có 5 lỗi tải tài nguyên do mạng của máy đổi giữa chừng (`ERR_NETWORK_CHANGED`) ở cỡ 320 và 390. Quét lại hai cỡ này thì sạch. Lighthouse chưa đo lại sau thay đổi này. Tài khoản khách chưa thử tạo trên Supabase thật.
+Lần quét đầu có 5 lỗi tải tài nguyên do mạng của máy đổi giữa chừng (`ERR_NETWORK_CHANGED`) ở cỡ 320 và 390. Quét lại hai cỡ này thì sạch. Sau khi thay banner bằng ảnh chụp: chạy lại các hành trình, đều đạt; 32 trang × 320, 390, 820, 1440 kèm axe, 0 vấn đề; Lighthouse trang chủ di động đo 3 lần: hiệu năng 97, 95, 95, ba mục còn lại 100, LCP 1,7–1,8s, CLS 0, 780 KB. Các trang khác chưa đo lại. Tài khoản khách chưa thử tạo trên Supabase thật.
 
 "Vấn đề" gồm: tràn ngang, lỗi console, ảnh vỡ, phản hồi lỗi, thiếu hoặc thừa tiêu đề chính.
 
@@ -52,6 +52,8 @@ Tìm "phi 27" rồi giữ đúng quy cách tới lúc gửi báo giá; dán danh
 
 ## Lỗi tìm thấy và đã sửa
 
+- Máy tính bảng: hàng nút phủ lên mũi tên chuyển banner nên bấm không ăn
+- Điện thoại: khung banner lệch 8px, hở mép ảnh sau khi bấm chuyển
 - Poster dọc bị lỗi khi tạo
 - Giới hạn nhận voucher quá chặt với khách dùng chung mạng di động
 - Tìm "ống phi 27" xếp phụ kiện lên trước ống

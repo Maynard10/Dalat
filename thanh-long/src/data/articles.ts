@@ -25,7 +25,7 @@ export const articles = [
 
 Khi hỏi mua, chỉ cần ba thông tin: loại ống, số phi, số lượng. Ví dụ: "ống uPVC phi 27, năm cây, kèm bốn co và một lon keo nhỏ".
 ` },
-  { title: "Vòi nước rỉ từng giọt: cần thay cả vòi hay chỉ thay phụ kiện?", topic: "Phòng tắm & bếp", cover: "/img/canh/phong-tam", minutes: 4, products: ["voi-lavabo", "voi-rua-bep", "bang-tan", "mo-let"],
+  { title: "Vòi nước rỉ từng giọt: cần thay cả vòi hay chỉ thay phụ kiện?", topic: "Phòng tắm & bếp", cover: "/img/canh/anh-voi", minutes: 4, products: ["voi-lavabo", "voi-rua-bep", "bang-tan", "mo-let"],
     excerpt: "Nhìn vị trí nước rỉ là biết nên mua gì. Rỉ ở chân ren khác với rỉ ở miệng vòi.", body: `
 Trước khi mua vòi mới, hãy lau khô vòi, mở nước rồi quan sát nước ra từ đâu.
 
@@ -50,7 +50,7 @@ Thân nứt hoặc lớp mạ bong tới lõi thì nên thay cả vòi.
 
 Không chắc tên gọi? [Gửi ảnh cho cửa hàng](/gui-anh) để được xem giúp.
 ` },
-  { title: "Chọn bóng LED cho từng phòng: vàng, trung tính hay trắng?", topic: "Chiếu sáng", cover: "/img/canh/phong-khach-toi", minutes: 5, products: ["bong-den-led-tron", "den-led-am-tran", "den-led-ban-nguyet"],
+  { title: "Chọn bóng LED cho từng phòng: vàng, trung tính hay trắng?", topic: "Chiếu sáng", cover: "/img/canh/anh-den", minutes: 5, products: ["bong-den-led-tron", "den-led-am-tran", "den-led-ban-nguyet"],
     excerpt: "Màu ánh sáng ảnh hưởng cảm giác căn phòng nhiều hơn số oát. Đây là cách chọn nhanh theo từng phòng.", body: `
 Trên hộp bóng LED có hai con số đáng nhìn: **lumen (lm)** cho biết sáng bao nhiêu, **kelvin (K)** cho biết ánh sáng vàng hay trắng.
 
@@ -70,7 +70,7 @@ Phòng khách thường cần khoảng 150 lumen cho mỗi mét vuông, bếp kh
 
 Trong cùng một phòng nên dùng cùng một màu ánh sáng, nhìn sẽ dễ chịu hơn.
 ` },
-  { title: "Mùa khô Gia Lai: chuẩn bị bơm, ống và béc tưới trước khi vườn thiếu nước", topic: "Sân vườn", cover: "/img/canh/bn-mua-kho", minutes: 5, products: ["may-bom-nuoc", "bec-tuoi", "ong-tuoi-vuon", "phao-co"],
+  { title: "Mùa khô Gia Lai: chuẩn bị bơm, ống và béc tưới trước khi vườn thiếu nước", topic: "Sân vườn", cover: "/img/canh/anh-tuoi", minutes: 5, products: ["may-bom-nuoc", "bec-tuoi", "ong-tuoi-vuon", "phao-co"],
     excerpt: "Từ khoảng tháng 11 đến tháng 4, trời ít mưa. Đo ba con số này trước khi mua đồ tưới.", body: `
 Mùa khô ở Gia Lai thường kéo dài từ tháng 11 đến tháng 4 năm sau. Chuẩn bị sớm thì không phải chạy đi mua khi cây đã héo.
 
