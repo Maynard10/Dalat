@@ -2,19 +2,20 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 /** Mã đo lường bên thứ ba: chỉ tải khi đã cấu hình ID VÀ khách đồng ý. Số liệu nội bộ (/api/e) chạy độc lập. */
 const E = { gtm: process.env.NEXT_PUBLIC_GTM_ID, ga: process.env.NEXT_PUBLIC_GA4_ID, ads: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID, adsLead: process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL, meta: process.env.NEXT_PUBLIC_META_PIXEL_ID, tt: process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID, clarity: process.env.NEXT_PUBLIC_CLARITY_ID };
 const any = Object.values(E).some(Boolean), id = (s?: string) => (s ?? "").replace(/[^\w-]/g, "");
 const META: Record<string, string> = { view_item: "ViewContent", search: "Search", generate_lead: "Lead", click_call: "Contact", click_zalo: "Contact" };
 export function Tags() {
-  const [ok, set] = useState<string | null>("x");
+  const [ok, set] = useState<string | null>("x"), secret = usePathname().startsWith("/yeu-cau/"); // địa chỉ trang này là khoá mở trao đổi của khách, không đưa cho bên thứ ba
   useEffect(() => { set(localStorage.getItem("tl:consent")); }, []);
   useEffect(() => {
     if (ok !== "yes") return; const w = window as unknown as { dataLayer: { event?: string; item_id?: string }[]; fbq?: (...a: unknown[]) => void; ttq?: { track: (n: string) => void }; gtag?: (...a: unknown[]) => void };
     w.dataLayer ??= []; const push = w.dataLayer.push.bind(w.dataLayer);
     w.dataLayer.push = (...a) => { for (const e of a) { const n = e?.event, m = n && META[n]; if (n && E.ga && !E.gtm && !n.startsWith("gtm")) w.gtag?.("event", n, { item_id: e.item_id }); if (m) { w.fbq?.("track", m); w.ttq?.track(m === "Lead" ? "SubmitForm" : m); } if (n === "generate_lead" && E.ads && E.adsLead) w.gtag?.("event", "conversion", { send_to: `${E.ads}/${E.adsLead}` }); } return push(...a); };
   }, [ok]);
-  if (!any) return null; const pick = (v: string) => { localStorage.setItem("tl:consent", v); set(v); };
+  if (!any || secret) return null; const pick = (v: string) => { localStorage.setItem("tl:consent", v); set(v); };
   return (<>
     {ok === null && <div role="region" aria-label="Quyền riêng tư" className="fixed z-[80] left-4 right-4 md:right-auto bottom-20 md:bottom-4 md:w-96 bg-white border border-line shadow-pop rounded-md p-4 no-print"><p className="text-[.95rem]">Cho phép cookie đo lường quảng cáo? Website vẫn chạy bình thường nếu bạn từ chối. <Link href="/bao-mat" className="link">Chi tiết</Link></p><div className="flex gap-2 mt-3"><button className="btn btn-o btn-sm flex-1" onClick={() => pick("no")}>Từ chối</button><button className="btn btn-p btn-sm flex-1" onClick={() => pick("yes")}>Đồng ý</button></div></div>}
     {ok === "yes" && <>

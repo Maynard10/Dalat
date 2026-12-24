@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Loader2, Paperclip, Send } from "lucide-react";
 import { useMe } from "@/components/account/me";
-import { attribution, track } from "@/lib/client";
+import { attribution, copy, store, toast, track } from "@/lib/client";
 import { phoneOk } from "@/lib/format";
 import { MAX_SEND, shrink } from "@/lib/shrink";
 import type { QuoteItem } from "@/lib/types";
@@ -12,7 +12,7 @@ type P = { kind: "quote" | "advice" | "photo" | "sourcing" | "contact"; items?: 
 /** Form dùng chung cho mọi yêu cầu. Chỉ bắn generate_lead khi máy chủ xác nhận đã lưu. */
 export function LeadForm({ kind, items = [], note = "", noteLabel = "Ghi chú", notePlaceholder, cta = "Gửi cho cửa hàng", file, fileRequired, full, item, onDone }: P) {
   const me = useMe();
-  const [st, setSt] = useState<"idle" | "busy" | "done">("idle"), [err, setErr] = useState<Record<string, string>>({}), [code, setCode] = useState(""), [files, setFiles] = useState<string[]>([]); const f = useRef<HTMLFormElement>(null), t0 = useRef(Date.now());
+  const [st, setSt] = useState<"idle" | "busy" | "done">("idle"), [err, setErr] = useState<Record<string, string>>({}), [code, setCode] = useState(""), [token, setToken] = useState(""), [files, setFiles] = useState<string[]>([]); const f = useRef<HTMLFormElement>(null), t0 = useRef(Date.now());
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); const d = new FormData(e.currentTarget), er: Record<string, string> = {};
     if (String(d.get("name")).trim().length < 2) er.name = "Cho cửa hàng biết tên để tiện xưng hô";
@@ -27,13 +27,13 @@ export function LeadForm({ kind, items = [], note = "", noteLabel = "Ghi chú", 
       if (up.reduce((n, x) => n + x.size, 0) > MAX_SEND) { setErr({ files: "Tệp đính kèm quá lớn (tổng tối đa 4 MB). Bớt tệp hoặc gửi qua Zalo giúp mình." }); setSt("idle"); return; }
       const r = await fetch("/api/yeu-cau", { method: "POST", body: d }), j = await r.json();
       if (!r.ok) { setErr(j.fields ?? { form: j.error ?? "Chưa gửi được, thử lại giúp mình" }); setSt("idle"); return; }
-      setCode(j.code); setSt("done"); if (kind === "quote") track("submit_quote", { label: String(items.length) }); track("generate_lead", { label: kind, item }); try { sessionStorage.setItem("tl:phone", String(d.get("phone"))); } catch {} onDone?.();
+      setCode(j.code); if (j.token) { setToken(j.token); store.ask({ code: j.code, token: j.token }); } setSt("done"); if (kind === "quote") track("submit_quote", { label: String(items.length) }); track("generate_lead", { label: kind, item }); try { sessionStorage.setItem("tl:phone", String(d.get("phone"))); } catch {} onDone?.();
     } catch { setErr({ form: "Mất kết nối. Kiểm tra mạng rồi gửi lại, hoặc gọi cửa hàng." }); setSt("idle"); }
   }
   if (st === "done") return (
     <div role="status" className="bg-green-50 border-l-4 border-green-600 p-5"><p className="flex items-center gap-2 font-extrabold text-lg text-green-600"><CheckCircle2 className="size-6" aria-hidden />Cửa hàng đã nhận yêu cầu</p>
-      <p className="mt-2">Mã của bạn: <strong className="text-xl spec tracking-wide">{code}</strong></p><p className="mt-1 text-muted">Cửa hàng sẽ gọi hoặc nhắn lại theo số bạn để lại, trong giờ mở cửa.</p>
-      <Link href={me ? "/tai-khoan" : `/bao-gia/tra-cuu?ma=${code}`} className="btn btn-p btn-sm mt-4">Theo dõi yêu cầu</Link></div>);
+      <p className="mt-2">Mã của bạn: <strong className="text-xl spec tracking-wide">{code}</strong></p><p className="mt-1 text-muted">Cửa hàng trả lời và báo giá ở trang riêng của yêu cầu này. Bạn mở lại web trên máy này là thấy, hoặc giữ link để xem trên máy khác.</p>
+      <div className="flex flex-wrap gap-2 mt-4"><a href={token ? "/yeu-cau/" + token : `/bao-gia/tra-cuu?ma=${code}`} className="btn btn-p btn-sm">Mở trang trao đổi</a>{token && <button type="button" className="btn btn-o btn-sm" onClick={async () => { if (await copy(`${location.origin}/yeu-cau/${token}`)) toast("Đã chép link"); }}>Chép link</button>}</div></div>);
   const F = (n: string) => ({ "aria-invalid": !!err[n], "aria-describedby": err[n] ? `${kind}-${n}-e` : undefined }), E = (n: string) => err[n] && <p id={`${kind}-${n}-e`} className="text-red-600 font-semibold text-[.9rem] mt-1">{err[n]}</p>;
   return (
     <form ref={f} onSubmit={submit} noValidate className="grid gap-4">

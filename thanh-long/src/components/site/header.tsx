@@ -9,6 +9,7 @@ import { Modal } from "@/components/ui/modal";
 import { useStore } from "@/lib/client";
 import { useMe } from "@/components/account/me";
 import { SearchBox } from "./search";
+import { Inbox } from "./inbox";
 
 export type NavCat = { slug: string; name: string; short: string; image: string; children: { name: string; q: string }[]; count: number };
 type Note = { id: string; title: string; cta_label: string; cta_href: string };
@@ -54,6 +55,7 @@ export function Header({ cats, phone, phoneText, hasPromo }: { cats: NavCat[]; p
           </div>
         </nav>
       </div>
+      <Inbox />
       {mega && <Mega cats={cats} />}
       <Modal side open={drawer} onClose={() => setDrawer(false)} title="Danh mục">
         <nav aria-label="Danh mục di động" className="text-ink pb-6">

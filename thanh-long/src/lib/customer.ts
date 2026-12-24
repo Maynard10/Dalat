@@ -44,7 +44,9 @@ export async function changePassword(id: string, d: z.infer<typeof NewPass>) {
   const [c] = await q<{ password_hash: string }>("select password_hash from customers where id=$1", [id]); if (!c || !(await verifyPassword(d.old, c.password_hash))) return false;
   await q("update customers set password_hash=$1 where id=$2", [await hashPassword(d.password), id]); await q("delete from customer_sessions where customer_id=$1", [id]); return true;
 }
-export type MyLead = { id: string; code: string; kind: string; status: string; reply: string; created_at: string; items: { name: string; spec: string; qty: number; unit: string; quoted_price: number | null; slug: string | null }[] };
-export const myLeads = (id: string) => q<MyLead>(`select l.id,l.code,l.kind,l.status,l.reply,l.created_at,
-  coalesce((select jsonb_agg(jsonb_build_object('name',i.name,'spec',i.spec,'qty',i.qty::float8,'unit',i.unit,'quoted_price',i.quoted_price,'slug',p.slug) order by i.sort) from lead_items i left join products p on p.id=i.product_id where i.lead_id=l.id),'[]') items
+export type MyLead = { id: string; code: string; token: string; kind: string; status: string; unread: number; created_at: string; last: { sender: string; kind: string; body: string } | null; total: number | null; items: { name: string; spec: string; qty: number; unit: string; slug: string | null }[] };
+export const myLeads = (id: string) => q<MyLead>(`select l.id,l.code,l.token,l.kind,l.status,l.customer_unread unread,l.created_at,
+  (select jsonb_build_object('sender',m.sender,'kind',m.kind,'body',left(m.body,200)) from lead_messages m where m.lead_id=l.id order by m.n desc limit 1) last,
+  (select (m.data->>'total')::float8 from lead_messages m where m.lead_id=l.id and m.kind='quote' order by m.n desc limit 1) total,
+  coalesce((select jsonb_agg(jsonb_build_object('name',i.name,'spec',i.spec,'qty',i.qty::float8,'unit',i.unit,'slug',p.slug) order by i.sort) from lead_items i left join products p on p.id=i.product_id where i.lead_id=l.id),'[]') items
   from leads l where l.customer_id=$1 order by l.created_at desc limit 50`, [id]);

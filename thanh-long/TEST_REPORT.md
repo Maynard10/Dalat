@@ -87,3 +87,7 @@ npm run test:e2e
 npm run test:sweep
 node e2e/lh.mjs /
 ```
+
+## Trao đổi hai chiều với khách (24/12/2026)
+
+`node e2e/chat.mjs` chạy trọn luồng khách gửi, cửa hàng nhắn và báo giá, khách đồng ý, cửa hàng chốt: 36/36 trên CSDL nhúng và 36/36 trên Postgres thử, cả hai chạy trên localhost. Có kiểm tra khách không mở được tệp của khách khác, báo giá cũ không đồng ý được, bấm nhiều lần chỉ ghi một câu trả lời, số liệu truy cập không chứa link riêng. Chưa thử trên điện thoại thật và chưa thử gửi SMS, Zalo thật.

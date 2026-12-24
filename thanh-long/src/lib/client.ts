@@ -3,8 +3,10 @@ import { useSyncExternalStore } from "react";
 import type { QuoteItem } from "./types";
 
 /* ---------- Lưu trên máy khách: không cần tài khoản ---------- */
-export type Store = { quote: QuoteItem[]; liked: string[]; compare: string[]; recent: string[]; cats: Record<string, number>; saved: { name: string; at: number; items: QuoteItem[] }[] };
-const empty: Store = { quote: [], liked: [], compare: [], recent: [], cats: {}, saved: [] };
+export type Store = { quote: QuoteItem[]; liked: string[]; compare: string[]; recent: string[]; cats: Record<string, number>; saved: { name: string; at: number; items: QuoteItem[] }[]; asks: Ask[] };
+/** Yêu cầu gửi từ máy này, để mở lại link trao đổi mà không cần nhớ mã. */
+export type Ask = { code: string; token: string; at: number };
+const empty: Store = { quote: [], liked: [], compare: [], recent: [], cats: {}, saved: [], asks: [] };
 const KEY = "tl:v1";
 let state: Store = empty, ready = false;
 const subs = new Set<() => void>();
@@ -18,6 +20,7 @@ export const store = {
   watch(f: () => void) { subs.add(f); return () => void subs.delete(f); },
   add(it: Omit<QuoteItem, "key">) { load(); const key = (it.slug ?? it.name) + "|" + it.spec; const ex = state.quote.find((x) => x.key === key); set({ quote: ex ? state.quote.map((x) => (x.key === key ? { ...x, qty: x.qty + it.qty } : x)) : [...state.quote, { ...it, key }] }); },
   toggle(k: "liked" | "compare", slug: string) { load(); const on = !state[k].includes(slug); if (k === "compare" && on && state.compare.length >= 4) { toast("Chỉ so sánh tối đa 4 sản phẩm"); return false; } set({ [k]: on ? [...state[k], slug] : state[k].filter((x) => x !== slug) }); return on; },
+  ask(a: Omit<Ask, "at">) { load(); set({ asks: [{ ...a, at: Date.now() }, ...state.asks.filter((x) => x.token !== a.token)].slice(0, 30) }); },
   seen(slug: string, cat: string) { load(); set({ recent: [slug, ...state.recent.filter((x) => x !== slug)].slice(0, 12), cats: { ...state.cats, [cat]: (state.cats[cat] ?? 0) + 1 } }); },
 };
 
@@ -53,7 +56,7 @@ if (typeof window !== "undefined") document.addEventListener("visibilitychange",
 export function track(name: string, p: { item?: string; label?: string } = {}) {
   try {
     const s = session();
-    queue.push({ name, item: p.item ?? "", label: (p.label ?? "").slice(0, 80), path: location.pathname, visitor_id: visitor(), session_id: s.id, is_new: s.isNew, ...s.src });
+    queue.push({ name, item: p.item ?? "", label: (p.label ?? "").slice(0, 80), path: location.pathname.replace(/^\/yeu-cau\/.*/, "/yeu-cau"), visitor_id: visitor(), session_id: s.id, is_new: s.isNew, ...s.src });
     clearTimeout(timer); timer = setTimeout(flush, 1200);
     const w = window as unknown as { dataLayer?: unknown[] }; (w.dataLayer ??= []).push({ event: name, item_id: p.item, label: name.startsWith("search") ? undefined : p.label });
   } catch {}

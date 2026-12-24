@@ -1,7 +1,7 @@
 /** npm run db:push – chép toàn bộ dữ liệu trên máy (.data/pg) lên DATABASE_URL, giữ nguyên mã và ngày tháng. Dừng lại nếu nơi nhận đã có sản phẩm. */
 import fs from "node:fs"; import path from "node:path"; import { PGlite } from "@electric-sql/pglite"; import postgres from "postgres";
 // bỏ sessions và rate_limits: chỉ là dữ liệu tạm
-const T = ["settings", "users", "categories", "products", "banners", "campaigns", "campaign_products", "vouchers", "leads", "lead_items", "lead_notes", "attachments", "articles", "events"];
+const T = ["settings", "users", "categories", "products", "banners", "campaigns", "campaign_products", "vouchers", "leads", "lead_items", "lead_notes", "lead_messages", "attachments", "articles", "events"];
 const url = process.env.DATABASE_URL, src = process.env.DEMO_DB_DIR || ".data/pg", tmp = ".data/pg-chep"; if (!url) { console.error("Chưa có DATABASE_URL trong .env.local."); process.exit(1); }
 const sql = postgres(url, { max: 1, prepare: false, connect_timeout: 15, onnotice: () => {} }); let code = 0;
 try {

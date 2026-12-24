@@ -11,5 +11,5 @@ export async function POST(req: Request) {
   const r = LeadInput.safeParse({ ...o, items });
   if (!r.success) { const fields: Record<string, string> = {}; for (const i of r.error.issues) { const k = String(i.path[0]); fields[["name", "phone", "note"].includes(k) ? k : "form"] = ["name", "phone"].includes(k) ? i.message : "Kiểm tra lại thông tin đã nhập"; } return json({ error: "Thông tin chưa đúng", fields }, 422); }
   if (await limited("lead", 25, 600) || await limited("lead-phone", 6, 3600, cleanPhone(r.data.phone))) return json({ error: "Bạn gửi hơi nhiều lần. Đợi ít phút hoặc gọi trực tiếp cửa hàng." }, 429);
-  try { return json({ code: await createLead(r.data, files, (await currentCustomer())?.id ?? null) }, 201); } catch (e) { console.error("lead", e); return json({ error: e instanceof Error && /[À-ỹ]/.test(e.message) ? e.message : "Chưa lưu được yêu cầu. Vui lòng gọi cửa hàng." }, 400); }
+  try { return json(await createLead(r.data, files, (await currentCustomer())?.id ?? null), 201); } catch (e) { console.error("lead", e); return json({ error: e instanceof Error && /[À-ỹ]/.test(e.message) ? e.message : "Chưa lưu được yêu cầu. Vui lòng gọi cửa hàng." }, 400); }
 }

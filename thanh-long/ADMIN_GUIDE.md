@@ -4,10 +4,14 @@ Vào `tenmien/quan-tri`. Dùng được trên điện thoại.
 
 ## Mỗi ngày (5 phút)
 
-1. Mở **Khách hàng**. Số đỏ là khách mới chưa xử lý.
-2. Bấm tên khách, gọi hoặc nhập đơn giá rồi bấm **Chép báo giá, mở Zalo khách**.
-3. Đổi trạng thái: Khách mới → Đã liên hệ → Đã báo giá → Đã chốt đơn → Chăm sóc lại. Chốt đơn thì nhập số tiền thật, Tổng quan mới tính đúng doanh thu.
-4. Ô **Trả lời khách** hiện cho khách khi họ tra mã yêu cầu. **Ghi chú chăm sóc** chỉ nhân viên thấy.
+1. Mở **Khách hàng**. Số đỏ là khách đang chờ trả lời, họ luôn nằm trên cùng. Trên máy tính, bấm **Báo khi có khách mới** để trình duyệt nhắc bạn (trang quản trị phải đang mở).
+2. Bấm tên khách, đọc **Khách cần gì**, rồi chọn một trong hai:
+   - **Nhắn tin**: hỏi thêm quy cách, gửi ảnh, bấm **Gợi ý hàng** để chèn món kèm link. Có mẫu soạn sẵn, sửa lại trước khi gửi.
+   - **Gửi báo giá**: nhập đơn giá, thêm món nếu cần, chọn ngày hết hạn. Báo lại giá thì gửi bản mới, bản trước tự thành **Bản cũ**.
+3. Web không tự nhắn vào điện thoại khách. Bấm **Chép tin, mở Zalo khách** rồi dán, hoặc **Nhắn SMS từ điện thoại**. Khách mở link là đọc được, không cần tài khoản. Khi khách đã xem, dòng này đổi thành **Khách đã xem lúc…**
+4. Khách nhắn lại, gửi ảnh, bấm **Đồng ý báo giá** hoặc **Chưa ưng** ngay trên trang của họ, và bạn thấy trong cùng khung.
+5. Khách đồng ý thì gọi xác nhận, sau đó ở mục **Xử lý** chọn **Đã chốt đơn**, kiểm số tiền thật và **Lưu**. Chỉ lúc này Tổng quan mới tính doanh thu.
+6. Đã giải quyết qua điện thoại thì bấm **Đã xử lý, bỏ khỏi hàng chờ**. **Ghi chú nội bộ** chỉ nhân viên thấy.
 
 ## Sản phẩm
 

@@ -42,6 +42,7 @@ export async function savePrivate(file: File) {
   const name = randomUUID() + "." + ext; await put("private", name, body, mime);
   return { path: name, mime, size: body.length, name: file.name.slice(0, 120) };
 }
+export async function sendPrivate(name: string, a?: { mime: string; name: string }) { const b = a && (await read("private", name)); return b ? new Response(new Uint8Array(b), { headers: { "Content-Type": a.mime, "Cache-Control": "private, max-age=3600", "Content-Disposition": `${a.mime === "image/webp" ? "inline" : "attachment"}; filename*=UTF-8''${encodeURIComponent(a.name || name)}` } }) : new Response("Không tìm thấy", { status: 404 }); }
 export async function removePrivate(name: string) { if (!/^[\w.-]+$/.test(name)) return; if (SB && KEY) { await fetch(`${SB}/storage/v1/object/leads/${name}`, { method: "DELETE", headers: { ...AUTH } }); return; } await fs.rm(path.join(DIR, "private", name), { force: true }); }
 /** Tạo hai kho tệp nếu chưa có: media (công khai) và leads (riêng tư). */
 export async function ensureBuckets() {

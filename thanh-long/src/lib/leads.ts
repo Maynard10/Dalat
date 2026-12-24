@@ -12,13 +12,14 @@ export async function createLead(d: z.infer<typeof LeadInput>, files: File[], cu
   if (files.length && !storageReady) throw new Error("Website chưa bật lưu tệp. Vui lòng gửi ảnh qua Zalo hoặc gọi cửa hàng.");
   const saved = await Promise.all(files.slice(0, 4).map(savePrivate));
   const c = "TL" + code(6);
-  await tx(async (q) => {
-    const [l] = await q<{ id: string }>("insert into leads(code,kind,name,phone,address,note,customer_type,pickup_at,source,medium,campaign,visitor_id,customer_id) values($1,$2,$3,$4,$5,$6,$7,$8::timestamptz,$9,$10,$11,$12,$13) returning id", [c, d.kind, d.name, cleanPhone(d.phone), d.address, d.note, d.customer_type, d.pickup_at ? d.pickup_at + ":00+07:00" : null, d.source, d.medium, d.campaign, d.visitor_id, customer]);
+  const token = await tx(async (q) => {
+    const [l] = await q<{ id: string; token: string }>("insert into leads(code,kind,name,phone,address,note,customer_type,pickup_at,source,medium,campaign,visitor_id,customer_id) values($1,$2,$3,$4,$5,$6,$7,$8::timestamptz,$9,$10,$11,$12,$13) returning id,token", [c, d.kind, d.name, cleanPhone(d.phone), d.address, d.note, d.customer_type, d.pickup_at ? d.pickup_at + ":00+07:00" : null, d.source, d.medium, d.campaign, d.visitor_id, customer]);
     for (const [i, x] of d.items.entries()) await q("insert into lead_items(lead_id,product_id,name,spec,qty,unit,note,sort) values($1,(select id from products where slug=$2),$3,$4,$5,$6,$7,$8)", [l.id, x.slug ?? "", x.name, x.spec, x.qty, x.unit, x.note, i]);
     for (const f of saved) await q("insert into attachments(lead_id,path,mime,size,name) values($1,$2,$3,$4,$5)", [l.id, f.path, f.mime, f.size, f.name]);
+    return l.token;
   });
-  await notify(c, d.kind, d.items.length).catch(() => {});
-  return c;
+  await notify(`Yêu cầu mới ${c} (${d.kind}, ${d.items.length} mặt hàng). Mở trang quản trị để xem.`).catch(() => {});
+  return { code: c, token };
 }
 /** Báo có khách mới qua webhook (Telegram, Zapier…) nếu có cấu hình. Không gửi tên hay số điện thoại ra ngoài. */
-async function notify(c: string, kind: string, n: number) { const u = process.env.LEAD_WEBHOOK_URL; if (u) await fetch(u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: `Yêu cầu mới ${c} (${kind}, ${n} mặt hàng). Mở trang quản trị để xem.` }), signal: AbortSignal.timeout(3000) }); }
+export async function notify(text: string) { const u = process.env.LEAD_WEBHOOK_URL; if (u) await fetch(u, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(3000) }); }

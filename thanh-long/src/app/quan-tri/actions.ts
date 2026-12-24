@@ -1,6 +1,6 @@
 "use server";
 import { redirect } from "next/navigation"; import { revalidatePath } from "next/cache"; import { z } from "zod";
-import { q, tx } from "@/lib/db"; import { bust } from "@/lib/cache"; import { createSession, endSession, hashPassword, requireUser, verifyPassword } from "@/lib/auth"; import { code, limited } from "@/lib/guard"; import { fromLocalInput, slugify, cleanPhone, phoneOk } from "@/lib/format"; import { saveImage, storageReady } from "@/lib/storage"; import { redeem } from "@/lib/vouchers"; import { saveSettings } from "@/lib/config"; import type { Faq, Spec } from "@/lib/types";
+import { q, tx } from "@/lib/db"; import { bust } from "@/lib/cache"; import { createSession, endSession, hashPassword, requireUser, verifyPassword } from "@/lib/auth"; import { code, limited } from "@/lib/guard"; import { shopQuote, shopSay } from "@/lib/chat"; import { QuoteInput, totalOf } from "@/lib/chat-types"; import { fromLocalInput, slugify, cleanPhone, phoneOk, vnNow } from "@/lib/format"; import { saveImage, storageReady } from "@/lib/storage"; import { redeem } from "@/lib/vouchers"; import { saveSettings } from "@/lib/config"; import type { Faq, Spec } from "@/lib/types";
 import { importRows, okImg } from "@/lib/import";
 
 export type R = { ok?: string; err?: string } | null;
@@ -73,10 +73,16 @@ export async function saveArticle(_: R, f: FormData): Promise<R> { await require
 export async function updateLead(_: R, f: FormData): Promise<R> {
   await requireUser(); const id = uuid.parse(f.get("id")), st = z.enum(["new", "contacted", "quoted", "won", "followup", "lost"]).parse(s(f, "status")), val = int(f, "order_value"); if (st === "won" && !val) return { err: "Nhập giá trị đơn thật để ghi doanh thu đã xác nhận" };
   const [o] = await q<{ won_at: Date | null; visitor_id: string; source: string; medium: string; campaign: string }>("select won_at,visitor_id,source,medium,campaign from leads where id=$1", [id]); if (!o) return { err: "Không tìm thấy" };
-  await tx(async (q) => { for (const [k, x] of f.entries()) if (k.startsWith("gia-") && uuid.safeParse(k.slice(4)).success) await q("update lead_items set quoted_price=$1 where id=$2 and lead_id=$3", [String(x).replace(/\D/g, "") ? parseInt(String(x).replace(/\D/g, "")) : null, k.slice(4), id]);
-    await q("update leads set status=$1,order_value=$2,reply=$3,won_at=case when $1='won' then coalesce(won_at,now()) when $1='followup' then won_at else null end,updated_at=now() where id=$4", [st, val, s(f, "reply", 2000), id]);
+  await tx(async (q) => {
+    await q("update leads set status=$1,order_value=$2,waiting=false,won_at=case when $1='won' then coalesce(won_at,now()) when $1='followup' then won_at else null end,updated_at=now() where id=$3", [st, val, id]);
     if (st === "won" && !o.won_at) await q("insert into events(name,visitor_id,session_id,source,medium,campaign) values('confirmed_order',$1,'may-chu',$2,$3,$4)", [o.visitor_id || "khong-ro", o.source, o.medium, o.campaign]); }); return done("Đã lưu");
 }
+/** Ba việc của khung tư vấn. Không đụng dữ liệu công khai nên chỉ làm mới trang quản trị. */
+const chatDone = (ok: string): R => { revalidatePath("/quan-tri", "layout"); return { ok }; };
+const leadId = async (f: FormData) => { const id = uuid.parse(f.get("id")); if (!(await q("select 1 from leads where id=$1", [id])).length) throw new Error("Yêu cầu này đã bị xoá"); return id; };
+export async function replyLead(f: FormData): Promise<R> { const u = await requireUser(), b = s(f, "body", 2000), files = f.getAll("files").filter((x): x is File => x instanceof File && x.size > 0); if (!b && !files.length) return { err: "Viết nội dung hoặc chọn ảnh" }; try { await shopSay(await leadId(f), u.name, b, files); } catch (e) { return fail(e); } return chatDone("Đã gửi lên trang của khách"); }
+export async function quoteLead(id: string, d: unknown): Promise<R> { const u = await requireUser(), r = QuoteInput.safeParse(d); if (!r.success) return { err: /[À-ỹ]/.test(r.error.issues[0].message) ? r.error.issues[0].message : "Kiểm tra lại số lượng và giá" }; if (r.data.until && r.data.until < vnNow().ymd) return { err: "Hạn báo giá đã qua" }; if (totalOf(r.data.items) > 2e9) return { err: "Tổng tiền quá lớn, kiểm tra lại giá" }; const f = new FormData(); f.set("id", id); try { await shopQuote(await leadId(f), u.name, r.data); } catch (e) { return fail(e); } return chatDone("Đã gửi báo giá lên trang của khách"); }
+export async function handled(f: FormData) { await requireUser(); await q("update leads set waiting=false where id=$1", [uuid.parse(f.get("id"))]); chatDone(""); }
 export async function addNote(_: R, f: FormData): Promise<R> { const u = await requireUser(), b = s(f, "body", 1000); if (!b) return { err: "Nhập ghi chú" }; await q("insert into lead_notes(lead_id,user_name,body) values($1,$2,$3)", [uuid.parse(f.get("id")), u.name, b]); return done("Đã thêm ghi chú"); }
 
 /* ---- Cài đặt ---- */

@@ -11,7 +11,8 @@ PostgreSQL 15 trở lên. Cấu trúc ở `supabase/migrations/0001_init.sql`. T
 | `campaigns`, `campaign_products` | chiến dịch và sản phẩm áp dụng |
 | `vouchers` | mỗi mã một dòng, mỗi thiết bị một mã cho mỗi chiến dịch |
 | `customers`, `customer_sessions` | tài khoản khách, không bắt buộc. Mật khẩu và phiên đã băm, `lists` giữ danh sách báo giá, đã lưu, quan tâm |
-| `leads`, `lead_items`, `lead_notes`, `attachments` | yêu cầu của khách |
+| `leads`, `lead_items`, `lead_notes`, `attachments` | yêu cầu của khách. `leads.token` là khoá của link riêng `/yeu-cau/<token>`; `waiting` = khách đang chờ trả lời |
+| `lead_messages` | tin nhắn hai chiều, báo giá (bản chụp món và giá trong `data`), khách đồng ý hoặc chưa ưng |
 | `articles` | bài tư vấn |
 | `events` | sự kiện đo lường, không có thông tin cá nhân |
 | `rate_limits` | chống spam, lưu IP đã băm |
