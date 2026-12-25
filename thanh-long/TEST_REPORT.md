@@ -95,3 +95,7 @@ node e2e/lh.mjs /
 ## Nối gợi ý sang hàng thật (24/12/2026)
 
 `src/data/matches.ts` nối 33 tên gọi chung sang 82 món có hãng và giá; trợ lý, phối cảnh, bài viết, công cụ, phụ kiện đều dùng bảng này. Thử với dữ liệu giống web sau khi ẩn 33 món mẫu (105 món): 6 phòng, 10 lượt trợ lý, 6 bài viết, 5 công cụ không có mục trống hay đường dẫn hỏng. Unit 43/43, hành trình 58/58 và 59/59, trò chuyện 36/36, tài khoản 33/33, quét 37 trang × 390/1440: 0 vấn đề. Sau lượt quét chỉ đổi thêm một điểm ở phòng Công trình (ống phi 27 → phi 90), đã thử lại riêng phần phối cảnh. Chưa thử trên điện thoại thật.
+
+## Tự rà soát quản trị và tìm kiếm (25/12/2026)
+
+Đã sửa: tìm “ống phi 60”, “vòi sen”, “phao”, “kiểm tra điện”, mã hàng ra đúng món; “quạt trần”, “bình nóng lạnh” báo không có thay vì ra món lạ; danh sách khách có nút Trả lời và dạng thẻ trên điện thoại; mục đang mở tự hiện trên thanh quản trị; sửa giá nhanh trong danh sách sản phẩm; link gửi khách dùng địa chỉ web thật khi mở quản trị trên máy (`SHARE_URL`). Unit 52/52, hành trình 60/60 và 61/61, trò chuyện 36/36 hai lượt, tài khoản 33/33, quét 37 trang × 390/1440: 0 vấn đề, 13 trang quản trị × 390/1440 không lỗi tiếp cận, không tràn. Chưa thử trên điện thoại thật.

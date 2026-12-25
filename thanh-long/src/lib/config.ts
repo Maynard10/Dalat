@@ -42,6 +42,8 @@ export async function saveSettings(patch: Partial<Settings>) {
 }
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+/** Link đưa cho khách, in QR. Khi mở trang quản trị trên máy (localhost) mà dùng chung CSDL với web thật thì lấy địa chỉ web thật ở SHARE_URL. */
+export const shareUrl = (/\/\/(localhost|127\.)/.test(siteUrl) && process.env.SHARE_URL?.replace(/\/$/, "")) || siteUrl;
 export const phoneFmt = (p: string) => p.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3");
 export const mapsUrl = (s: Settings) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.legal)}&destination_place_id=${s.place_id}`;
 export const placeUrl = (s: Settings) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.legal)}&query_place_id=${s.place_id}`;

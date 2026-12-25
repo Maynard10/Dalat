@@ -4,7 +4,7 @@ Vào `tenmien/quan-tri`. Dùng được trên điện thoại.
 
 ## Mỗi ngày (5 phút)
 
-1. Mở **Khách hàng**. Số đỏ là khách đang chờ trả lời, họ luôn nằm trên cùng. Trên máy tính, bấm **Báo khi có khách mới** để trình duyệt nhắc bạn (trang quản trị phải đang mở).
+1. Mở **Khách hàng**, bấm **Trả lời** ở dòng của khách. Số đỏ là khách đang chờ trả lời, họ luôn nằm trên cùng. Trên máy tính, bấm **Báo khi có khách mới** để trình duyệt nhắc bạn (trang quản trị phải đang mở).
 2. Bấm tên khách, đọc **Khách cần gì**, rồi chọn một trong hai:
    - **Nhắn tin**: hỏi thêm quy cách, gửi ảnh, bấm **Gợi ý hàng** để chèn món kèm link. Có mẫu soạn sẵn, sửa lại trước khi gửi.
    - **Gửi báo giá**: nhập đơn giá, thêm món nếu cần, chọn ngày hết hạn. Báo lại giá thì gửi bản mới, bản trước tự thành **Bản cũ**.
@@ -19,6 +19,7 @@ Vào `tenmien/quan-tri`. Dùng được trên điện thoại.
 - **Sửa giá nhiều món:** Xuất Excel, sửa cột Giá bán, nhập lại file. Trùng mã hàng thì cập nhật.
 - **86 món thị trường (mã TT-…):** giá khảo sát từ website bán lẻ ngày 24/12/2026, chưa phải giá cửa hàng. Mở `data/san-pham-thi-truong.xlsx`, so với giá nhập ở trang "Nguồn giá", sửa cột Giá bán, đổi "Cửa hàng có bán" thành Có rồi nhập lại.
 - Không nhập giá thì khách thấy "Giá theo báo giá".
+- Sửa giá nhiều món: **Sản phẩm** > **Sửa giá nhanh**, gõ giá rồi Enter để lưu và sang món kế tiếp.
 - Giá cũ chỉ nhập khi cửa hàng từng bán đúng giá đó.
 - Hết hàng: chọn Tạm hết. Ngừng bán: Ẩn. Hạn chế xoá.
 
