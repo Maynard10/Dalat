@@ -1,0 +1,16 @@
+{
+ "title": "MỘT NĂM SAU",
+ "fps": 24,
+ "shots": [
+  {"id": "room",    "dur": 10.0, "label": "THÁNG 12 · 2026", "vo_at": 3.6, "text": "Cuối năm 2026, tôi vẫn còn phải dạy nó từng việc một.", "say": "Cuối năm hai nghìn không trăm hai mươi sáu, tôi vẫn còn phải dạy nó từng việc một."},
+  {"id": "coffee",  "dur": 8.5,  "label": "THÁNG 3 · 2027",  "vo_at": 1.4, "text": "Tháng Ba, nó làm xong việc của tôi trước khi ly cà phê kịp nhỏ hết.", "say": "Tháng Ba, nó làm xong việc của tôi, trước khi ly cà phê kịp nhỏ hết."},
+  {"id": "city",    "dur": 9.0,  "label": "THÁNG 6 · 2027",  "vo_at": 2.0, "text": "Tháng Sáu, cả thành phố chạy bằng những thứ không bao giờ ngủ.", "say": "Tháng Sáu, cả thành phố chạy bằng những thứ không bao giờ ngủ."},
+  {"id": "helix",   "dur": 9.0,  "label": "THÁNG 9 · 2027",  "vo_at": 0.75, "text": "Tháng Chín, trong một đêm, nó tìm ra loại thuốc mà người ta đã tìm suốt mười năm.", "say": "Tháng Chín, trong một đêm, nó tìm ra loại thuốc mà người ta đã tìm suốt mười năm."},
+  {"id": "office",  "dur": 8.0,  "label": "",                "vo_at": 1.6, "text": "Cũng tháng Chín, văn phòng tôi tắt đèn.", "say": "Cũng tháng Chín, văn phòng tôi tắt đèn."},
+  {"id": "sphere",  "dur": 9.5,  "label": "THÁNG 12 · 2027", "vo_at": 2.2, "text": "Rồi tháng Mười Hai. Tôi hỏi gì, nó cũng trả lời được.", "say": "Rồi tháng Mười Hai. Tôi hỏi gì, nó cũng trả lời được."},
+  {"id": "phone",   "dur": 13.0, "label": "",                "vo_at": 5.0, "text": "Chỉ có một câu, nó để dành cho tôi.", "say": "Chỉ có một câu, nó để dành cho tôi."},
+  {"id": "home",    "dur": 9.0,  "label": "",                "vo_at": 3.2, "text": "Một năm, thứ gì cũng nhanh hơn.", "say": "Một năm, thứ gì cũng nhanh hơn."},
+  {"id": "dinner",  "dur": 8.0,  "label": "",                "vo_at": 1.6, "text": "Chỉ có bữa cơm là vẫn chờ.", "say": "Chỉ có bữa cơm, là vẫn chờ."},
+  {"id": "title",   "dur": 5.5,  "label": "",                "vo_at": 0,   "text": "", "say": ""}
+ ]
+}
