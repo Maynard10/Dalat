@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:BS;src:url("../../.claude/skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf")}
+html,body{margin:0;overflow:hidden}svg{display:block}</style>
+<svg id="s" width="1240" height="1754" viewBox="0 0 1240 1754"></svg>
+<script>
+const CX=1100,CY=1480,R=1100,W=125,INK='#142A9E',BG='#FFCB1F';
+const lanes=['#F5402C','#58C4FF','#1F45E6','#FF86B8','#FF8A1E','#6B3BE8'];
+const o=[];const add=x=>o.push(x);
+const track=(r)=>`M${CX-r} 1760V${CY}A${r} ${r} 0 0 1 ${CX} ${CY-r}H1250`;
+const mid=i=>R-W*(i+.5);
+// vi tri theo do dai s tinh tu tam cung (s<0: doan thang)
+const at=(r,deg)=>{ if(deg>=0){return `translate(${CX} ${CY}) rotate(${deg-90}) translate(0 ${-r})`}
+  return `translate(${CX-r} ${CY-deg*Math.PI/180*r}) rotate(-90)`};
+add(`<rect width="1240" height="1754" fill="${BG}"/>`);
+// vach do quanh duong chay
+for(let d=0;d<=90;d+=1){if(d>66&&d<72)continue;const L=d%10==0?26:d%5==0?17:9;
+  add(`<g transform="${at(R+16,d)}"><path d="M0 0V${-L}" stroke="${INK}" stroke-width="2.5"/></g>`)}
+lanes.forEach((c,i)=>add(`<path d="${track(R-W*i)}V1760Z" fill="${c}"/>`));
+const ri=R-W*6;
+add(`<clipPath id="inf"><path d="${track(ri)}V1760Z"/></clipPath><path d="${track(ri)}V1760Z" fill="#12A85C"/>`);
+for(let k=0;k<6;k++)if(k%2)add(`<rect x="${750+k*84}" y="1100" width="84" height="700" fill="#0F9C54" clip-path="url(#inf)"/>`);
+for(let i=1;i<=6;i++)add(`<path d="${track(R-W*i)}" fill="none" stroke="#fff" stroke-width="5"/>`);
+// vach xuat phat + so lan
+add(`<path d="M0 1622H750" stroke="#fff" stroke-width="9"/>`);
+lanes.forEach((c,i)=>add(`<text x="${W*(i+.5)}" y="1712" text-anchor="middle" font-family="BS" font-size="84" fill="#fff">${i+1}</text>`));
+// bong
+const pt=(r,a)=>[r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(2)).join(' ');
+const B=46;
+const poly=(r,off)=>[0,1,2,3,4].map(k=>pt(r,off+72*k)).join('L');
+const balls={
+ foot:()=>{let g=`<circle r="${B}" fill="#fff"/><path d="M${poly(17,-90)}Z" fill="${INK}"/>`;
+  for(let k=0;k<5;k++){const a=-90+72*k;g+=`<path d="M${pt(17,a)}L${pt(33,a)}" stroke="${INK}" stroke-width="3"/><path d="M${pt(33,a)}L${pt(39,a+22)}L${pt(50,a+17)}L${pt(50,a-17)}L${pt(39,a-22)}Z" fill="${INK}"/><path d="M${pt(39,a+22)}L${pt(39,a+50)}" stroke="${INK}" stroke-width="3"/>`}
+  return g},
+ basket:()=>`<circle r="${B}" fill="#FF7A1A"/><g fill="none" stroke="#3A1608" stroke-width="3.5"><path d="M-50 0H50M0 -50V50M-34 -40Q-6 0 -34 40M34 -40Q6 0 34 40"/></g>`,
+ tennis:()=>`<circle r="${B}" fill="#D6F03A"/><g fill="none" stroke="#fff" stroke-width="6"><path d="M-36 -40Q2 0 -36 40M36 -40Q-2 0 36 40"/></g>`,
+ volley:()=>{let g='';const F=['#FFCB1F','#fff','#2C63F2'];
+  for(let k=0;k<3;k++)g+=`<path transform="rotate(${120*k})" d="M0 0Q26 -8 30 -52L95 -40V60L30 52Q-6 26.5 0 0Z" fill="${F[k]}"/>`;
+  for(let k=0;k<3;k++)g+=`<path transform="rotate(${120*k})" d="M0 0Q26 -8 30 -52M1 14Q32 8 44 -22M6 30Q36 24 50 4" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  return g}
+};
+let id=0;
+const ball=(lane,deg,fn,rot)=>{const c='c'+id++;
+ add(`<g transform="${at(mid(lane),deg)}"><g transform="rotate(${90-Math.max(deg,0)})"><circle cx="-8" cy="10" r="${B}" fill="#000" opacity=".2"/></g><clipPath id="${c}"><circle r="${B}"/></clipPath><g clip-path="url(#${c})"><g transform="rotate(${rot})">${fn()}</g></g></g>`)};
+// vet chuyen dong: khoang cach tang dan
+const trail=(lane,end,n,step,grow)=>{let a=[],d=end,s=step;for(let k=0;k<n;k++){d-=s;s*=grow;a.push(d)}
+ a.forEach((d,k)=>{ if(CY-d*Math.PI/180*mid(lane)<1570)add(`<g transform="${at(mid(lane),d)}"><circle r="${B}" fill="#fff" fill-opacity="${(.34*(1-k/n)).toFixed(3)}" stroke="#fff" stroke-opacity="${(.85*(1-k/n)+.1).toFixed(3)}" stroke-width="2.5"/></g>`)})};
+trail(0,59,16,8,.9);ball(0,59,balls.foot,20);
+trail(1,47,15,8.6,.89);ball(1,47,balls.basket,28);
+trail(3,55,14,12,.88);ball(3,55,balls.tennis,-25);
+trail(4,38,12,12.5,.86);ball(4,38,balls.volley,10);
+// cau long
+const shuttle=(sh)=>{let f='';for(let k=-3;k<=3;k++)f+=`<path d="M10 ${k*3.2}L-44 ${k*12}" stroke="#6B3BE8" stroke-width="2"/>`;
+ return `<path d="M12 -13L-42 -40Q-52 -20 -52 0Q-52 20 -42 40L12 13Z" fill="#fff"/>${f}<path d="M-18 -27Q-24 0 -18 27" fill="none" stroke="#6B3BE8" stroke-width="2.5"/><path d="M12 -14H20A14 14 0 0 1 20 14H12Z" fill="#F5402C"/>`};
+[[36,.5],[23,.38],[11,.28],[0,.2],[-10,.13]].forEach(([d,a])=>add(`<g transform="${at(mid(5),d)}" opacity="${a}"><path d="M12 -13L-42 -40Q-52 0 -42 40L12 13H20A14 14 0 0 0 20 -13Z" fill="#fff"/></g>`));
+add(`<g transform="${at(mid(5),51)}"><path transform="rotate(39) translate(-8 10) rotate(-39)" d="M12 -13L-42 -40Q-52 0 -42 40L12 13H20A14 14 0 0 0 20 -13Z" opacity=".25"/>${shuttle()}</g>`);
+// dau giay
+const sole=(c)=>`<path d="M-36 0C-36 -13 -26 -15 -14 -13C-2 -11 4 -16 18 -17C32 -17 38 -8 38 1C38 11 30 16 18 15C4 14 -4 11 -14 13C-26 15 -36 12 -36 0Z" fill="${c}"/><g stroke="#1F45E6" stroke-width="3.5"><path d="M-27 -16V16M-19 -16V16M8 -18V18M16 -18V18M24 -18V18"/></g>`;
+{let d=83,s=6.6,k=0;while(CY-d*Math.PI/180*mid(2)<1580){const sd=k%2?1:-1;
+ add(`<g transform="${at(mid(2)+sd*25,d)} scale(1 ${sd})">${sole(k<2?'#FFCB1F':'#fff')}</g>`);d-=s;s=Math.max(4.6,s*.975);k++}}
+// bang khanh thanh, dut o lan 3
+const RB=69,Y1='#FFCB1F',Y2='#E89A00';
+const a=-(R+24),b=-(R-W*2+10),c=-(R-W*3-12),d2=-(ri-24);
+add(`<g transform="translate(${CX} ${CY}) rotate(${RB-90})">
+ <g opacity=".22" transform="translate(-9 9)"><path d="M-15 ${a}H15V${b-40}H-15ZM-15 ${c+40}H15V${d2}H-15Z"/></g>
+ <path d="M-15 ${a}H15V${b-34}C15 ${b-12} 40 ${b-14} 66 ${b-24}L58 ${b-6}L74 ${b+8}C30 ${b+22} -15 ${b+10} -15 ${b-34}Z" fill="${Y1}"/>
+ <path d="M15 ${d2}H-15V${c+34}C-15 ${c-10} 30 ${c-22} 74 ${c-8}L58 ${c+6}L66 ${c+24}C40 ${c+14} 15 ${c+12} 15 ${c+34}Z" fill="${Y1}"/>
+ <circle cy="${a}" r="21" fill="${INK}"/><circle cy="${d2}" r="21" fill="${INK}"/><circle cy="${a}" r="7" fill="#fff"/><circle cy="${d2}" r="7" fill="#fff"/>
+ <g transform="translate(0 ${-(R-W*4)})">
+  <path d="M-4 6L-44 62L-22 60L-12 80L14 14Z" fill="${Y2}"/><path d="M4 6L44 62L22 60L12 80L-14 14Z" fill="${Y2}"/>
+  <path d="M0 0C-30 -48 -84 -46 -80 -4C-78 36 -30 34 0 0Z M0 0C30 -48 84 -46 80 -4C78 36 30 34 0 0Z" fill="${Y1}"/>
+  <path d="M-12 -4C-34 -26 -62 -26 -60 -5C-58 14 -34 14 -12 -4Z M12 -4C34 -26 62 -26 60 -5C58 14 34 14 12 -4Z" fill="${Y2}"/>
+  <rect x="-16" y="-18" width="32" height="34" rx="9" fill="${Y1}" stroke="${Y2}" stroke-width="3"/></g></g>`);
+// chu
+add(`<text id="t" x="76" y="282" font-family="BS" font-size="226" fill="${INK}">KHAI TRƯƠNG</text>
+<g font-family="BS" font-size="104" fill="${INK}"><text x="78" y="432">Đồ thể thao</text><text x="78" y="546">trẻ em</text></g>
+<g fill="#fff" font-family="BS"><text id="n" x="806" y="1500" font-size="150">BAA</text><text x="806" y="1602" font-size="98">Active</text><text x="806" y="1676" font-size="60">For Kids</text></g>`);
+document.getElementById('s').innerHTML=o.join('');
+document.fonts.ready.then(()=>{const t=document.getElementById('t');const w=t.getBBox().width;t.setAttribute('font-size',226*1088/w)});
+</script>

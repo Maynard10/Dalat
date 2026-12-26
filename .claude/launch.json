@@ -1,4 +1,5 @@
 { "version": "0.0.1", "configurations": [
   { "name": "thanh-long-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "thanh-long", "run", "dev", "--", "--port", "3111"], "port": 3111 },
-  { "name": "thanh-long-prod", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "thanh-long", "run", "start", "--", "--port", "3112"], "port": 3112 }
+  { "name": "thanh-long-prod", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "thanh-long", "run", "start", "--", "--port", "3112"], "port": 3112 },
+  { "name": "messi-stadium", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "3120", "--directory", "messi-stadium"], "port": 3120 }
 ] }

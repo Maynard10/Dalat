@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messi, mười khoảnh khắc trên một mặt cỏ</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Saira+Extra+Condensed:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#101820;--paper:#f3eee1;--sky:#8fd3f7;--mute:#55606a;--disp:"Saira Extra Condensed",Bahnschrift,"Arial Narrow",sans-serif;--body:"Be Vietnam Pro","Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#07100f;color:var(--paper);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+header{position:fixed;left:28px;top:22px;pointer-events:none;text-shadow:0 1px 14px #0009;transition:opacity .5s}
+h1{font:800 46px/.9 var(--disp);letter-spacing:-.005em}
+header p{margin-top:8px;max-width:30ch;font-size:14px;color:#dfe6df}
+.focus header{opacity:0}
+#snd{position:fixed;right:24px;top:22px;padding:9px 14px;border-radius:4px;background:#0a1614c7;font-size:13px;font-weight:500;z-index:3}
+#snd:hover{background:#163029}
+#tags{position:fixed;inset:0;pointer-events:none}
+#tags i{position:absolute;left:0;top:0;font:800 21px/1 var(--disp);color:#fff;text-shadow:0 0 3px #000c,0 1px 10px #000b;transition:opacity .35s,color .2s,font-size .2s;will-change:transform}
+#tags i.on{color:var(--sky);font-size:30px}
+nav{position:fixed;left:0;right:0;bottom:0;padding:34px 24px 18px;background:linear-gradient(#07100f00,#07100fd9 70%);pointer-events:none}
+#years{display:grid;grid-template-columns:repeat(10,1fr);pointer-events:auto}
+#years button{display:flex;flex-direction:column;text-align:left;padding:10px 8px 6px 0;border-top:2px solid #ffffff38;transition:border-color .2s;min-width:0}
+#years b{display:block;font:700 25px/1 var(--disp)}
+#years span{display:block;margin-top:3px;font-size:12px;line-height:1.3;color:#c2ccc6;padding-right:6px}
+#years button:hover,#years .on{border-color:var(--sky)}
+#years .on b{color:var(--sky)} #years .on span{color:#fff}
+#card{position:fixed;left:0;top:0;width:404px;background:var(--paper);color:var(--ink);border-radius:5px;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility .22s;box-shadow:0 18px 60px #000a;z-index:2}
+#card.in{opacity:1;visibility:visible}
+.focus #card{pointer-events:auto}
+#card:after{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
+figure{position:relative;height:min(var(--h,216px),37vh);margin-left:12px;background:#17303a;overflow:hidden}
+figure img{width:100%;height:100%;object-fit:cover;display:block}
+.sw figure img{animation:zo 6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zo{from{transform:scale(1.09)}to{transform:none}}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 8px;font-size:11.5px;line-height:1.35;color:#fff;background:linear-gradient(#0000,#000b);display:flex;flex-wrap:wrap;gap:0 10px;justify-content:space-between}
+figcaption a{color:#d5dcd8;text-underline-offset:2px}
+figure.bad{height:58px} figure.bad img{display:none} figure.bad figcaption{padding-top:8px} figure.bad span:before{content:"Chưa tải được ảnh (cần mạng): "}
+.bd{padding:15px 20px 18px 30px}
+.hd{display:flex;align-items:baseline;gap:12px}
+.yr{font:800 50px/.85 var(--disp)}
+h2{font:700 29px/1 var(--disp);text-wrap:balance}
+.mt{margin-top:11px;font-weight:600;font-size:15px} .wh{font-size:12.5px;color:var(--mute)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:13px 0}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:1px solid #10182030;padding-top:7px}
+dd{font:800 36px/.95 var(--disp);font-variant-numeric:tabular-nums} dt{font-size:12.5px;line-height:1.3;color:var(--mute);margin-top:2px}
+.tx{font-size:13.5px;line-height:1.55}
+#ctl{position:fixed;left:28px;top:24px;display:flex;gap:8px;opacity:0;visibility:hidden;transition:opacity .4s;z-index:3}
+.focus #ctl{opacity:1;visibility:visible}
+#ctl button{padding:10px 15px;background:var(--paper);color:var(--ink);border-radius:4px;font-size:13.5px;font-weight:600}
+#ctl button:hover{background:#fff}
+#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:start;background:#07100f;transition:opacity .9s .1s,visibility 1s}
+#load.done{opacity:0;visibility:hidden}
+#load b{font:800 clamp(90px,17vw,210px)/.76 var(--disp);color:var(--paper)}
+#bar{width:min(74vw,440px);height:3px;background:#ffffff24;margin:26px 0 12px} #bar i{display:block;height:100%;background:var(--sky);transform:scaleX(0);transform-origin:0 0;transition:transform .2s}
+#load p{color:#b8c4be;font-size:14px;max-width:46ch}
+.tc{display:none} @media (hover:none){.ms{display:none}.tc{display:inline}}
+@media (max-height:760px) and (min-width:760px){figure{height:168px}.tx{font-size:13px}dd{font-size:31px}}
+@media (max-width:1080px){#years span{display:none}}
+@media (max-width:759px){
+ header{left:16px;top:14px} h1{font-size:34px} header p{font-size:12.5px;max-width:23ch} #snd{right:12px;top:62px;padding:10px 11px;font-size:12px}
+ nav{padding:18px 0 12px} #years{display:flex;overflow-x:auto;gap:4px;padding:0 14px;scrollbar-width:none} #years button{flex:0 0 58px;min-height:44px}
+ #card{width:auto;left:10px;right:10px;top:auto;bottom:78px;max-height:56vh;overflow:auto} figure{height:132px} .bd{padding:12px 14px 14px 24px} .yr{font-size:38px} h2{font-size:24px} dl{gap:7px 14px;margin:10px 0} dd{font-size:27px} .tx{font-size:13px}
+ #ctl{left:12px;top:12px} #tags i{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Sân vận động 3D với mười khoảnh khắc của Messi trên mặt cỏ"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header><h1>Messi, mười khoảnh khắc</h1><p><span id="count"></span> khán giả đang chờ. <span class="ms">Rê chuột vào một khoảnh khắc để xem lại, bấm để xuống sân.</span><span class="tc">Chạm vào một khoảnh khắc để xem lại, chạm lần nữa để xuống sân.</span></p></header>
+<div id="ctl"><button id="back">Về khán đài</button><button id="prev">Trước</button><button id="next">Tiếp theo</button></div>
+<button id="snd" aria-pressed="false">Bật tiếng khán đài</button>
+<article id="card" aria-live="polite">
+ <figure><img alt="" referrerpolicy="no-referrer"><figcaption><span></span><a target="_blank" rel="noopener"></a></figcaption></figure>
+ <div class="bd"><div class="hd"><div class="yr"></div><h2></h2></div><p class="mt"></p><p class="wh"></p><dl></dl><p class="tx"></p></div>
+</article>
+<nav aria-label="Các khoảnh khắc theo năm"><div id="years"></div></nav>
+<div id="load"><b>10</b><div id="bar"><i></i></div><p>Đang mở cửa sân</p></div>
+<script type="module">/*BUNDLE*/</script>
+</body>
+</html>
